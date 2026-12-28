@@ -58,6 +58,66 @@ class Project(unittest.TestCase):
         (self.project / ".claude").symlink_to(self.project / ".agents", target_is_directory=True)
         self.cmd("install.py", "claude", ".", ok=False)
 
+    def test_check_repeat_install_and_detect_edits(self):
+        for host in ("codex", "claude", "cursor", "grok"):
+            destination = self.project / host
+            destination.mkdir()
+            self.cmd("install.py", host, destination, "--check", ok=False)
+            self.assertEqual(list(destination.iterdir()), [])
+            self.cmd("install.py", host, destination)
+            root = next(destination.iterdir()) / "skills"
+            guide = root / "gtm/SKILL.md"
+            original = guide.stat().st_mtime_ns
+            (root / "unrelated").mkdir()
+            (root / "unrelated/notes.txt").write_text("private")
+            (root / "gtm/.DS_Store").write_text("cache")
+            for flags in ([], ["--check"], ["--dry-run"]):
+                result = self.cmd("install.py", host, destination, *flags)
+                self.assertIn("Verified 13 skills", result.stdout)
+                self.assertEqual(original, guide.stat().st_mtime_ns)
+            guide.write_text("local edits")
+            for flags in ([], ["--check"]):
+                result = self.cmd("install.py", host, destination, *flags, ok=False)
+                self.assertIn("Different files", result.stderr)
+                self.assertEqual(guide.read_text(), "local edits")
+                self.assertEqual((root / "unrelated/notes.txt").read_text(), "private")
+
+    def test_check_rejects_missing_folder_extra_files_and_symlinks(self):
+        self.cmd("install.py", "codex", ".")
+        root = self.project / ".agents/skills"
+        extra = root / "gtm/scripts/other.py"
+        extra.write_text("pass")
+        self.cmd("install.py", "codex", ".", "--check", ok=False)
+        extra.rename(self.project / "other.py")
+        (root / "gtm-learn").rename(self.project / "saved")
+        partial = self.cmd("install.py", "codex", ".", ok=False)
+        self.assertIn("Missing gtm-learn", partial.stderr)
+        self.assertFalse((root / "gtm-learn").exists())
+        (root / "gtm-learn").symlink_to(self.project / "saved", target_is_directory=True)
+        self.cmd("install.py", "codex", ".", "--check", ok=False)
+        self.assertTrue((root / "gtm-learn").is_symlink())
+
+    def test_distribution_commands_and_community_links(self):
+        readme = (ROOT / "README.md").read_text()
+        demo = (ROOT / "DEMO.html").read_text()
+        for start in ("npx skills add ", "codex plugin marketplace add ", "/plugin install ",
+                      "/add-plugin ", "grok plugin install "):
+            commands = [line for line in readme.splitlines() if line.startswith(start)]
+            self.assertEqual(len(commands), 1)
+            self.assertIn(commands[0], demo)
+        for template in ("play.yml", "bug.yml"):
+            self.assertIn("issues/new?template=" + template, readme)
+            self.assertTrue((ROOT / ".github/ISSUE_TEMPLATE" / template).is_file())
+
+    def test_incomplete_download_never_gets_copied(self):
+        partial = self.project / "partial"
+        (partial / "skills/gtm").mkdir(parents=True)
+        (partial / "install.py").write_bytes((ROOT / "install.py").read_bytes())
+        (partial / "skills/gtm/SKILL.md").write_text("only one skill")
+        failed = self.cmd(partial / "install.py", "cursor", ".", ok=False)
+        self.assertIn("Incomplete Gluely distribution", failed.stderr)
+        self.assertFalse((self.project / ".cursor").exists())
+
     def test_setup_writes_private_files_and_refuses_existing(self):
         self.gtm("init", "--company", "Example")
         base = self.project / ".gtm"

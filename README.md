@@ -1,18 +1,29 @@
 # Gluely GTM
 
-**Run your next campaign with what you learned from the last one.** Gluely gives your agent 13 skills for targeting, enrichment, outbound, SEO and AI search. Start with one command, `gtm`.
+**Run your next campaign with what you learned from the last one.** Give your agent 13 skills for targeting, enrichment, outbound, SEO and AI search. Start with `gtm` and a goal.
 
-[Download the interactive demo](https://github.com/ycanerden/gluely-gtm/releases/latest/download/DEMO.html) · [Suggest a play](https://github.com/ycanerden/gluely-gtm/issues/new?template=play.yml) · [Discuss a workflow](https://github.com/ycanerden/gluely-gtm/discussions)
+[Try the live demo](https://ycanerden.github.io/gluely-gtm/) · [Choose your assistant](https://ycanerden.github.io/gluely-gtm/#install) · [Suggest a play](https://github.com/ycanerden/gluely-gtm/issues/new?template=play.yml) · [Discussions](https://github.com/ycanerden/gluely-gtm/discussions)
 
 ## Install
 
-**Paste this into your coding agent** in the project where you want the skills.
+In a project folder with Git and Node.js available, run
 
-```text
-Install Gluely GTM from https://github.com/ycanerden/gluely-gtm using INSTALL.md for this project. Keep existing skills intact. Verify all 13 skills and run the fictional demo.
+```sh
+npx skills add ycanerden/gluely-gtm --skill "*"
 ```
 
-Or choose **one** native install below. Use Git and Python 3.9+ for the full experience. No API keys or extra Python packages required.
+Choose your assistant and **Project**. Review the 13 skills before confirming. Skip the optional `find-skills` offer. The campaign runner uses Python 3.9+ with no extra packages or API keys.
+
+**First request** · Start a fresh session and paste this into your assistant.
+
+```text
+Use the Gluely gtm skill. Run the fictional demo. Who could introduce us to Alder? What changes if we only accept hiring signals from the last 14 days?
+```
+
+Use `$gtm` in Codex or `/gtm` in Claude Code after a project install. Choose just one installation method per host. If you already have skills named `gtm` or `gtm-*`, [check for conflicts](INSTALL.md) before installing.
+
+<details>
+<summary><strong>Prefer a native plugin?</strong> Codex, Claude Code, Cursor and Grok Build</summary>
 
 **Claude Code** · Paste into a Claude Code session.
 
@@ -38,19 +49,30 @@ codex plugin marketplace add ycanerden/gluely-gtm && codex plugin add gluely-gtm
 grok plugin install ycanerden/gluely-gtm
 ```
 
-[Project-only install, updates and troubleshooting](INSTALL.md) · [Grok Bot chat version](GROK-BOT.md) · [Download ZIP](https://github.com/ycanerden/gluely-gtm/releases/latest/download/gluely-gtm.zip)
+Use `/gluely-gtm:gtm` for the Claude Code plugin. If Cursor does not accept a GitHub URL, use the project method above.
 
-## Try it in a minute
+</details>
 
-Start a fresh session. Use `$gtm` in Codex, `/gluely-gtm:gtm` in the Claude Code plugin or select `gtm` in your skill picker. Then ask
+<details>
+<summary><strong>No Node.js?</strong> Ask your agent to install the skills</summary>
 
-> Run the fictional demo. Who should I ask for an introduction? What changes if we only accept hiring signals from the last 14 days?
+Paste this into your coding agent with the destination project open.
 
-Of 15 candidates, three have drafts ready for review. Lena can introduce you to Alder. Birch goes on hold because its hiring signal is 23 days old. Two drafts remain. The proposed lookup costs at most $0.50. Nothing was spent or sent.
+```text
+Install Gluely GTM from https://github.com/ycanerden/gluely-gtm using INSTALL.md for this project. Keep existing skills intact. Verify all 13 skills and run the fictional demo.
+```
 
-[![Fictional campaign showing why Birch moves to hold when a hiring signal must be 14 days old or newer](docs/preview.png)](https://github.com/ycanerden/gluely-gtm/releases/latest/download/DEMO.html)
+</details>
 
-Open the downloaded [DEMO.html](https://github.com/ycanerden/gluely-gtm/releases/latest/download/DEMO.html) in a browser to change the cutoff and budget. Or run `python3 gtm.py demo` from a checkout. The sample uses only invented records.
+[Install guide and updates](INSTALL.md) · [Grok Bot chat version](GROK-BOT.md) · [Download ZIP](https://github.com/ycanerden/gluely-gtm/releases/latest/download/gluely-gtm.zip)
+
+## See what changes
+
+Three of 15 fictional candidates have drafts ready for review. Lena is a possible introduction to Alder. Shorten the hiring window from 30 days to 14 and Birch goes on hold. The signal is 23 days old. Two drafts remain. The proposed lookup costs at most $0.50. Nothing was spent or sent.
+
+[![Fictional campaign showing why Birch moves to hold when a hiring signal must be 14 days old or newer](docs/preview.png)](https://ycanerden.github.io/gluely-gtm/)
+
+[Change the cutoff and budget](https://ycanerden.github.io/gluely-gtm/), [download the offline demo](https://github.com/ycanerden/gluely-gtm/releases/latest/download/DEMO.html) or run `python3 gtm.py demo` from a checkout.
 
 ## Run a campaign
 

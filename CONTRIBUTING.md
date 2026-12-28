@@ -46,4 +46,10 @@ If Claude Code is available, also run `claude plugin validate . --strict --profi
 
 State one decision that changed, who benefits, the prior failure, the smallest input that reproduces it, actual before/after output, a case that must stay unchanged, commands run and what you did not verify. Explain how to revert the change. Review diffs for personal data. A vendor-specific recommendation needs an explicit dependency and a fallback.
 
-Before a public release, the maintainer should check the name, licensing, data examples and host instructions. Keep real company rules in that company's own workspace.
+## For maintainers
+
+Keep real company rules in that company's own workspace. Before tagging a release, review the public examples, license, skill names and installation instructions. If the set changes, update `REQUIRED` in `install.py`, the router, counts and tests. Bump the version in the root, Claude and Cursor manifests, Claude marketplace entry and `skills/gtm/scripts/core.py` together. Hosts can reuse cached files for a previously installed version.
+
+After the checks pass on a clean checkout, package a tagged commit with `git archive --format=zip --prefix=gluely-gtm/ -o ../gluely-gtm.zip HEAD`. Keep `gluely-gtm.zip` and `DEMO.html` as stable release asset names so existing links continue to work. Download both files anonymously and run the demo from the extracted archive.
+
+The live demo uses the `gh-pages` branch. In a separate checkout of that branch, copy the tested `DEMO.html` to `index.html` and retain `.nojekyll`. Review that branch before publishing. Verify the [demo](https://ycanerden.github.io/gluely-gtm/) and [install tab](https://ycanerden.github.io/gluely-gtm/#install) against the release.
