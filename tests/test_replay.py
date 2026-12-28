@@ -30,6 +30,14 @@ class Replay(unittest.TestCase):
         self.assertIn("connect-src 'none'", self.page)
         self.assertNotRegex(self.page, r"__(?:SAMPLE|VERSION|STYLE|FONT|SCRIPT|OFL|FAVICON)__")
 
+    def test_share_preview_uses_the_checked_in_screenshot(self):
+        image = re.search(r'<meta property="og:image" content="([^"]+)">', self.page)
+        self.assertIsNotNone(image)
+        url = "https://raw.githubusercontent.com/ycanerden/gluely-gtm/main/"
+        self.assertEqual(image[1], url + "docs/preview.png")
+        self.assertTrue((ROOT / "docs/preview.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
+        self.assertIn('property="og:image:alt"', self.page)
+
     def test_campaign_links_and_sample_only(self):
         ids = re.findall(r'\bid="([^"]+)"', self.page.split("<script>", 1)[0])
         self.assertEqual(len(ids), len(set(ids)))
