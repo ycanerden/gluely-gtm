@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Try Gluely's GTM skills on 15 fictional contacts. Change the campaign brief and follow each decision back to its evidence.">
+  <meta name="description" content="See what to type in Claude Code or Codex to prepare an outbound campaign with Gluely, from a blank project to two checked drafts.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Gluely GTM · Try a campaign with 15 fictional contacts">
-  <meta property="og:description" content="Shorten the hiring window from 30 days to 14. See whose draft gets held back and check the evidence behind that decision.">
+  <meta property="og:title" content="Gluely GTM · Ship a campaign in Claude Code or Codex">
+  <meta property="og:description" content="Copy five prompts. Inspect the brief, shortlist and drafts, then download a sample handoff for review.">
   <meta property="og:url" content="https://ycanerden.github.io/gluely-gtm/">
   <meta property="og:image" content="https://raw.githubusercontent.com/ycanerden/gluely-gtm/main/docs/preview.png">
-  <meta property="og:image:alt" content="Birch moves to hold because its 23-day-old hiring signal falls outside the new 14-day window.">
+  <meta property="og:image:alt" content="A GTM engineer types a prompt and inspects Gluely’s reply and campaign file.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1b1b">
@@ -2327,6 +2327,158 @@ pre {
   blockquote.rejected mark { color: #ffada3; background: #4b2623 }
   .parameter option, .filter-field option { background: var(--paper) }
 }
+/* Guided conversation and the file it changes. */
+#demo {
+  margin: clamp(26px,4vh,50px) var(--pad) 0;
+  --gutter: clamp(24px, 3vw, 46px);
+  font-size: .94rem;
+  line-height: 1.6;
+  letter-spacing: -.009em;
+}
+.session-head, .assistant-picker, #turns, #turns a, .speaker, .speaker h2,
+#demo summary, .file-title, .advance, .leads > div, .outgoing h3, #pluginLabel {
+  display:flex;
+  align-items:center;
+}
+.session-head, .speaker { justify-content:space-between; gap:12px }
+.session-head h1 { font-size:clamp(1.48rem,2.1vw,1.94rem); font-weight:620 }
+.assistant-picker {
+  border-radius:10px;
+  padding:3px;
+  background:var(--soft);
+  font-size:.84rem;
+  line-height:1.35;
+  font-weight:535;
+  white-space:nowrap;
+}
+.assistant-picker a { padding:7px 15px; border-radius:7px; color:var(--secondary) }
+.assistant-picker [aria-current="true"] { background:var(--paper); color:var(--text); box-shadow:0 1px 3px #0002 }
+.session-desc { margin-top:6px; color:var(--secondary); font-size:.91rem }
+#demo summary { list-style:none; gap:5px; cursor:pointer; font-weight:510; width:fit-content; min-height:32px }
+#demo summary::-webkit-details-marker { display:none }
+#demo summary .ico { width:14px; height:14px }
+#demo details[open] > summary .ico { transform:rotate(90deg) }
+#demo details { font-size:.844rem; color:var(--secondary) }
+#demo .setup { color:var(--blue); margin-top:3px }
+.setup-content, #commands { padding:9px 0 15px; max-width:74ch; color:var(--secondary) }
+.setup-content .code-line { margin:10px 0 }
+#pluginLabel { margin-top:7px; gap:6px; color:var(--text) }
+#turns { border-bottom:1px solid var(--rule); gap:clamp(21px,3vw,48px); margin-top:19px }
+#turns a {
+  padding:10px 0 13px;
+  border-bottom:2px solid transparent;
+  margin-bottom:-1px;
+  gap:9px;
+  font-size:.87rem;
+  color:var(--secondary);
+  font-weight:510;
+}
+#turns span {
+  display:grid;
+  place-content:center;
+  height:21px;
+  width:21px;
+  border-radius:50%;
+  font-size:.76rem;
+  background:var(--soft);
+  font-variant-numeric:tabular-nums;
+}
+#turns a[aria-current] { border-color:currentColor; color:var(--text); font-weight:600 }
+#turns [aria-current] span { background:var(--solid); color:var(--paper) }
+.session-grid { display:grid; grid-template-columns:minmax(0,1.76fr) minmax(310px,1fr) }
+.conversation { padding:24px var(--gutter) 26px 0; min-width:0 }
+.sample-file { border-left:1px solid var(--rule); padding:24px 0 24px var(--gutter); min-width:0 }
+.speaker, .file-title { min-height:34px }
+#demo h2, .outgoing h3 { font-size:.94rem; font-weight:610; line-height:1.45; letter-spacing:-.016em }
+#demo .flat { font-size:.8rem; color:var(--secondary); min-height:32px; border-radius:6px; padding:0 6px }
+.speaker .ico { height:14px; width:14px }
+.speaker button { margin-right:-5px }
+.entry { background:var(--soft); border-radius:10px; padding:16px 19px; margin:9px 0 23px; overflow-wrap:anywhere }
+.entry code { font-size:.9rem; line-height:1.68; letter-spacing:-.018em; display:block; white-space:pre-wrap }
+.entry b { color:var(--blue); font-weight:600 }
+.answer-head h2 { gap:8px }
+.answer-head h2 svg { width:20px; height:20px }
+#turnReply p, #turnReply blockquote { margin-top:12px }
+#turnReply p:first-child { margin-top:7px }
+#turnReply blockquote { font:inherit; border-left:2px solid var(--edge); padding-left:16px; color:var(--secondary) }
+#turnReply code { font-size:.85rem; overflow-wrap:anywhere }
+#behind { margin-top:12px }
+#commands pre, #rawFile {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  padding:14px;
+  border-radius:9px;
+  font-size:.78rem;
+  line-height:1.65;
+  color:var(--text);
+  background:var(--soft);
+  margin-top:12px;
+}
+#rawFile { max-height:430px; overflow:auto }
+.advance { justify-content:space-between; margin-top:20px; gap:12px }
+#nextTurn, #downloadReview { margin-left:auto; min-height:39px }
+.file-title { gap:8px }
+.file-title > .ico { color:var(--secondary) }
+.file-title h2 { margin-right:auto }
+.file-caption { color:var(--muted); font-size:.79rem; margin-top:4px; overflow-wrap:anywhere }
+#formatted { margin-top:20px; font-size:.89rem; line-height:1.5 }
+.file-fields > div { margin-top:15px }
+.file-fields dt, #formatted small { color:var(--muted); font-size:.79rem; font-weight:450 }
+.file-fields dd { margin-top:1px; font-weight:505 }
+#formatted .logo { height:20px; width:20px }
+.leads > div, #demo .file-draft summary, .outgoing h3 { gap:10px; width:100%; min-height:33px }
+.leads > div, #demo .file-draft, .outgoing { padding:11px 0; border-top:1px solid var(--rule); color:var(--text) }
+.leads small { display:block }
+.leads span:last-child, #formatted summary small, .outgoing small { margin-left:auto; font-size:.79rem; color:var(--secondary) }
+#demo .file-draft[open] .ico { transform:rotate(180deg) }
+#formatted p { margin:8px 0; font-size:.875rem; line-height:1.58 }
+.change code { display:block; font-size:.85rem; color:var(--skip); padding:4px 0 }
+.change code + code { color:var(--ready) }
+#demo .inline-link { justify-content:flex-start; margin-top:12px; font-size:.85rem; color:var(--blue) }
+.own-campaign { border-top:1px solid var(--rule); padding:17px 0 }
+.own-campaign p { margin:10px 0 }
+#demo .own-campaign summary { color:var(--text); font-size:.91rem }
+#demo .own-campaign pre { font-family:inherit; font-size:.91rem }
+.demo-link { color:var(--blue); text-decoration:underline }
+@media (hover:hover) {
+  #demo .flat:hover, .assistant-picker a:hover { background:var(--selected); color:var(--text) }
+  #turns a:hover, #demo summary:hover { color:var(--blue) }
+}
+@media (max-width: 1059px) {
+  #demo { margin-inline:24px }
+  .top { gap:22px }
+  .top nav { gap:18px }
+  .nav-extra { display:none }
+}
+@media (max-width: 899px) {
+  .session-grid { grid-template-columns: minmax(0,1fr) }
+  .sample-file { border-left:none; border-top:1px solid var(--rule); padding:18px 0 24px }
+  .conversation { padding:16px 0 20px }
+  .session-head h1 { font-size:1.38rem }
+  #turns { justify-content:space-between; gap:0 }
+  #turns a { gap:6px }
+}
+@media (max-width: 704px) {
+  #demo { margin:20px 16px 0 }
+  .top { gap:0 }
+  .session-head { align-items:flex-start; flex-direction:column; gap:12px }
+  .session-desc { margin-top:10px; font-size:.845rem }
+  #turns { margin-top:7px }
+  #turns a { font-size:.785rem; flex-direction:column; padding:8px 2px; gap:5px }
+  #demo .flat { min-height:36px }
+  .entry { padding:13px 15px; margin:6px 0 15px }
+  .entry code { font-size:.846rem }
+  #demo .code-line { padding:10px; gap:7px }
+}
+@media (max-width: 389px) {
+  .top nav { justify-content:space-between; gap:4px }
+  .top nav a { font-size:.79rem }
+  #demo { margin-inline:12px }
+  #demo h2 { font-size:.87rem }
+  #turns a { font-size:.72rem }
+  #demo .flat { font-size:.77rem }
+  #demo .btn { padding-inline:9px; font-size:.78rem }
+}
 @media print {
   .header,
   .site-actions,
@@ -2364,13 +2516,14 @@ pre {
 <a class="skip" href="#content">Skip to content</a>
 <header class="header">
   <div class="shell top">
-    <a class="brand" href="#wave" title="Open campaign">
+    <a class="brand" href="#demo" title="Open the campaign walkthrough">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" id="mark" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 65 C5 49 24 44 24 26 C24 13 32 5 44 5 C58 5 60 14 74 14 C86 14 95 22 95 35 C95 51 76 56 76 74 C76 87 68 95 56 95 C42 95 40 86 26 86 C14 86 5 78 5 65 Z M34 59 C34 76 66 56 66 41 C66 24 34 44 34 59 Z"/></svg><span>Gluely <span class="extension-name">GTM skills</span></span>
     </a>
     <nav aria-label="Sample workflows">
-      <a href="#wave" data-view="wave" aria-current="page"><span data-icon="people"></span>Campaign</a>
+      <a href="#demo" data-view="demo" aria-current="page"><span data-icon="terminal"></span>Demo</a>
+      <a href="#wave" data-view="wave"><span data-icon="people"></span>Contacts</a>
       <a href="#results" data-view="results"><span data-icon="chart"></span>Results</a>
-      <a href="#search" data-view="search"><span data-icon="search"></span>Search visibility</a>
+      <a href="#search" data-view="search"><span data-icon="search"></span><span>Search<span class="nav-extra"> visibility</span></span></a>
     </nav>
     <div class="site-actions">
       <a class="contribute" href="https://github.com/ycanerden/gluely-gtm/issues/new?template=play.yml" target="_blank" rel="noopener noreferrer"><span data-icon="edit"></span>Suggest a play</a>
@@ -2382,7 +2535,62 @@ pre {
 <main id="content" class="shell" tabindex="-1">
   <noscript>Open this file with JavaScript enabled to try the sample or <a href="https://github.com/ycanerden/gluely-gtm">visit the GitHub project</a>.</noscript>
 
-  <section id="wave" class="view" aria-label="Campaign replay">
+  <section id="demo" class="view" aria-labelledby="demoTitle">
+    <div class="session-head">
+      <h1 id="demoTitle">Ship an outbound campaign</h1>
+      <div class="assistant-picker" role="group" aria-label="Coding assistant">
+        <a id="pickClaude" href="#demo/claude/brief">Claude Code</a>
+        <a id="pickCodex" href="#demo/codex/brief">Codex</a>
+      </div>
+    </div>
+    <p class="session-desc">Copy five prompts into one session. Replies are examples based on Gluely’s checks of fictional leads.</p>
+    <details class="setup">
+      <summary><span data-icon="right"></span><span id="setupLabel">Try it in your project</span></summary>
+      <div class="setup-content">
+        <p>In an empty project folder, run this once with Git, Node.js and Python 3.9+ installed.</p>
+        <div class="code-line"><pre id="practiceInstall"></pre><button class="flat icon-btn" data-copy="practiceInstall" aria-label="Copy project install command"><span data-icon="copy"></span></button></div>
+        <p id="practiceHelp"></p>
+        <label id="pluginLabel"><input type="checkbox" id="pluginPrefix"> I installed the Claude Code plugin instead</label>
+      </div>
+    </details>
+    <div id="turns" role="group" aria-label="Campaign steps"></div>
+    <div class="session-grid">
+      <article class="conversation" aria-label="Example conversation">
+        <div class="speaker"><h2 id="typeLabel" tabindex="-1">You type</h2>
+          <button class="flat" data-copy="turnPrompt"><span data-icon="copy"></span>Copy prompt</button>
+        </div>
+        <div class="entry"><code id="turnPrompt"></code></div>
+        <div class="speaker answer-head">
+          <h2><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#mark"></use></svg><span id="replyLabel"></span></h2>
+          <button class="flat" data-copy="turnLink" title="Copy a link to this step"><span data-icon="link"></span>Share step</button>
+        </div>
+        <div id="turnReply"></div>
+        <details id="behind"><summary><span data-icon="right"></span>What the skill runs</summary><div id="commands"></div></details>
+        <div class="advance">
+          <a class="flat" id="prevTurn"></a>
+          <a class="btn primary" id="nextTurn"></a>
+          <button class="btn primary" id="downloadReview" hidden><span data-icon="download"></span>Download review copy</button>
+        </div>
+      </article>
+      <aside class="sample-file" aria-label="Campaign file preview">
+        <div class="file-title"><span data-icon="source"></span><h2 id="filename"></h2>
+          <button class="flat" id="showRaw" aria-pressed="false">Raw</button>
+          <button class="flat icon-btn" id="saveFile" aria-label="Download sample file" title="Download sample file"><span data-icon="download"></span></button>
+        </div>
+        <p class="file-caption" id="fileCaption"></p>
+        <div id="formatted"></div><pre id="rawFile" tabindex="0" aria-label="Sample file contents" role="region" hidden></pre>
+        <div id="fileNote" class="next-step"></div>
+        <a class="inline-link" id="inspectMap"></a>
+      </aside>
+    </div>
+    <details class="own-campaign">
+      <summary><span data-icon="right"></span>Start with your own product and leads</summary>
+      <p>In a separate project, add your product notes and an approved export. Replace the filenames and target in this prompt.</p>
+      <div class="code-line"><pre id="ownPrompt"></pre><button class="flat icon-btn" data-copy="ownPrompt" aria-label="Copy real campaign starter"><span data-icon="copy"></span></button></div>
+    </details>
+  </section>
+
+  <section id="wave" hidden class="view" aria-label="Campaign replay">
     <div id="brief" class="intro">
       <h1 class="request">Find teams hiring in a new region. Try warm intros first.<br class="wide-break">
         Use
@@ -2497,7 +2705,7 @@ pre {
   </section>
 
   <section id="try" class="view" aria-label="Installation" hidden>
-    <div class="intro"><h1>Install Gluely GTM</h1><a class="btn outline" href="#wave"><span data-icon="return"></span>Back to demo</a></div>
+    <div class="intro"><h1>Install Gluely GTM</h1><a class="btn outline" id="backDemo" href="#demo"><span data-icon="return"></span>Back to demo</a></div>
     <div class="workbench installation">
       <div class="methods" role="group" aria-label="Installation method">
         <button data-host="project">Project</button><button data-host="codex">Codex</button><button data-host="claude">Claude Code</button><button data-host="cursor">Cursor</button><button data-host="grok">Grok CLI</button>
@@ -2507,7 +2715,7 @@ pre {
           <h2 id="installLabel">Install in a terminal</h2>
           <p id="hostHint"></p>
           <div class="code-line"><pre id="installCode"></pre><button class="flat icon-btn" data-copy="installCode" aria-label="Copy install command" title="Copy install command"><span data-icon="copy"></span></button></div>
-          <h2>Start a new session</h2><p>Try the same campaign in your assistant.</p>
+          <h2>Start a new session</h2><p>For a quick read-only sample, paste this request. To build a new pilot, <a class="demo-link" id="practiceLink" href="#demo">follow the five prompts</a>.</p>
           <div class="code-line prompt-line"><pre id="userCode"></pre><button class="flat icon-btn" data-copy="userCode" aria-label="Copy first request" title="Copy first request"><span data-icon="copy"></span></button></div>
           <p class="fineprint">The full toolkit uses Git and Python 3.9 or later. No API keys or extra Python packages required.</p>
         </div>
@@ -2524,7 +2732,7 @@ pre {
     </div>
   </section>
   <footer>
-    <span>Gluely GTM <span class="foot-version">v0.1.3</span></span>
+    <span>Gluely GTM <span class="foot-version">v0.2.0</span></span>
     <span>Fictional contacts. No messages sent or credits spent.</span>
     <a href="https://github.com/ycanerden/gluely-gtm/discussions" target="_blank" rel="noopener noreferrer">Join the discussion<span data-icon="external"></span></a>
   </footer>
@@ -2534,7 +2742,7 @@ pre {
 <div class="toast" id="notice" role="status" hidden></div>
 <script>
 "use strict";
-const D = {"cases":{"7-0":{"counts":{"review":1,"draft":1,"revise":1,"enrich":0,"hold":9,"skip":3},"cost":0,"rows":{"alder":["review","human_check_required"],"alder-alt":["hold","another_route_at_account"],"birch":["hold","stale_signal"],"cedar":["hold","stale_signal"],"dune":["hold","over_enrichment_budget"],"elm":["hold","stale_signal"],"fennel":["hold","check_route_permission"],"grove":["hold","stale_signal"],"heath":["skip","blocked_id"],"indigo":["skip","customer"],"juniper":["skip","outside_brief"],"kelp":["hold","missing_evidence"],"linden":["draft","needs_draft"],"maple":["revise","number_needs_source"],"north":["hold","recent_contact"]}},"7-75":{"counts":{"review":1,"draft":1,"revise":1,"enrich":1,"hold":8,"skip":3},"cost":50,"rows":{"alder":["review","human_check_required"],"alder-alt":["hold","another_route_at_account"],"birch":["hold","stale_signal"],"cedar":["hold","stale_signal"],"dune":["enrich","missing_verified_email"],"elm":["hold","stale_signal"],"fennel":["hold","check_route_permission"],"grove":["hold","stale_signal"],"heath":["skip","blocked_id"],"indigo":["skip","customer"],"juniper":["skip","outside_brief"],"kelp":["hold","missing_evidence"],"linden":["draft","needs_draft"],"maple":["revise","number_needs_source"],"north":["hold","recent_contact"]}},"7-100":{"counts":{"review":1,"draft":1,"revise":1,"enrich":1,"hold":8,"skip":3},"cost":50,"rows":{"alder":["review","human_check_required"],"alder-alt":["hold","another_route_at_account"],"birch":["hold","stale_signal"],"cedar":["hold","stale_signal"],"dune":["enrich","missing_verified_email"],"elm":["hold","stale_signal"],"fennel":["hold","check_route_permission"],"grove":["hold","stale_signal"],"heath":["skip","blocked_id"],"indigo":["skip","customer"],"juniper":["skip","outside_brief"],"kelp":["hold","missing_evidence"],"linden":["draft","needs_draft"],"maple":["revise","number_needs_source"],"north":["hold","recent_contact"]}},"14-0":{"counts":{"review":2,"draft":1,"revise":1,"enrich":0,"hold":8,"skip":3},"cost":0,"rows":{"alder":["review","human_check_required"],"alder-alt":["hold","another_route_at_account"],"birch":["hold","stale_signal"],"cedar":["review","human_check_required"],"dune":["hold","over_enrichment_budget"],"elm":["hold","over_enrichment_budget"],"fennel":["hold","check_route_permission"],"grove":["hold","stale_signal"],"heath":["skip","blocked_id"],"indigo":["skip","customer"],"juniper":["skip","outside_brief"],"kelp":["hold","missing_evidence"],"linden":["draft","needs_draft"],"maple":["revise","number_needs_source"],"north":["hold","recent_contact"]}},"14-75":{"counts":{"review":2,"draft":1,"revise":1,"enrich":1,"hold":7,"skip":3},"cost":50,"rows":{"alder":["review","human_check_required"],"alder-alt":["hold","another_route_at_account"],"birch":["hold","stale_signal"],"cedar":["review","human_check_required"],"dune":["enrich","missing_verified_email"],"elm":["hold","over_enrichment_budget"],"fennel":["hold","check_route_permission"],"grove":["hold","stale_signal"],"heath":["skip","blocked_id"],"indigo":["skip","customer"],"juniper":["skip","outside_brief"],"kelp":["hold","missing_evidence"],"linden":["draft","needs_draft"],"maple":["revise","number_needs_source"],"north":["hold","recent_contact"]}},"14-100":{"counts":{"review":2,"draft":1,"revise":1,"enrich":2,"hold":6,"skip":3},"cost":100,"rows":{"alder":["review","human_check_required"],"alder-alt":["hold","another_route_at_account"],"birch":["hold","stale_signal"],"cedar":["review","human_check_required"],"dune":["enrich","missing_verified_email"],"elm":["enrich","missing_verified_email"],"fennel":["hold","check_route_permission"],"grove":["hold","stale_signal"],"heath":["skip","blocked_id"],"indigo":["skip","customer"],"juniper":["skip","outside_brief"],"kelp":["hold","missing_evidence"],"linden":["draft","needs_draft"],"maple":["revise","number_needs_source"],"north":["hold","recent_contact"]}},"30-0":{"counts":{"review":3,"draft":1,"revise":1,"enrich":0,"hold":7,"skip":3},"cost":0,"rows":{"alder":["review","human_check_required"],"alder-alt":["hold","another_route_at_account"],"birch":["review","human_check_required"],"cedar":["review","human_check_required"],"dune":["hold","over_enrichment_budget"],"elm":["hold","over_enrichment_budget"],"fennel":["hold","check_route_permission"],"grove":["hold","stale_signal"],"heath":["skip","blocked_id"],"indigo":["skip","customer"],"juniper":["skip","outside_brief"],"kelp":["hold","missing_evidence"],"linden":["draft","needs_draft"],"maple":["revise","number_needs_source"],"north":["hold","recent_contact"]}},"30-75":{"counts":{"review":3,"draft":1,"revise":1,"enrich":1,"hold":6,"skip":3},"cost":50,"rows":{"alder":["review","human_check_required"],"alder-alt":["hold","another_route_at_account"],"birch":["review","human_check_required"],"cedar":["review","human_check_required"],"dune":["enrich","missing_verified_email"],"elm":["hold","over_enrichment_budget"],"fennel":["hold","check_route_permission"],"grove":["hold","stale_signal"],"heath":["skip","blocked_id"],"indigo":["skip","customer"],"juniper":["skip","outside_brief"],"kelp":["hold","missing_evidence"],"linden":["draft","needs_draft"],"maple":["revise","number_needs_source"],"north":["hold","recent_contact"]}},"30-100":{"counts":{"review":3,"draft":1,"revise":1,"enrich":2,"hold":5,"skip":3},"cost":100,"rows":{"alder":["review","human_check_required"],"alder-alt":["hold","another_route_at_account"],"birch":["review","human_check_required"],"cedar":["review","human_check_required"],"dune":["enrich","missing_verified_email"],"elm":["enrich","missing_verified_email"],"fennel":["hold","check_route_permission"],"grove":["hold","stale_signal"],"heath":["skip","blocked_id"],"indigo":["skip","customer"],"juniper":["skip","outside_brief"],"kelp":["hold","missing_evidence"],"linden":["draft","needs_draft"],"maple":["revise","number_needs_source"],"north":["hold","recent_contact"]}}},"roster":{"alder":{"id":"alder","domain":"alder.example","segment":"B2B software","role":"Head of Sales","state":"prospect","opt_out":"no","route":"intro","via":"Lena","route_ok":"yes","email_status":"na","share_ok":"no","signal":"Alder lists its first regional sales lead in Spain.","source":"https://alder.example/jobs/sales","observed_on":"2026-12-24","last_touch":"none","age":4},"alder-alt":{"id":"alder-alt","domain":"alder.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://alder.example/jobs/sales","observed_on":"2026-12-24","last_touch":"none","age":4},"birch":{"id":"birch","domain":"birch.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"direct","via":"","route_ok":"yes","email_status":"na","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://birch.example/jobs/sales","observed_on":"2026-12-05","last_touch":"none","age":23},"cedar":{"id":"cedar","domain":"cedar.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://cedar.example/jobs/sales","observed_on":"2026-12-20","last_touch":"none","age":8},"dune":{"id":"dune","domain":"dune.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"missing","share_ok":"yes","signal":"The company lists a sales role in a second region.","source":"https://dune.example/jobs/sales","observed_on":"2026-12-22","last_touch":"none","age":6},"elm":{"id":"elm","domain":"elm.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"missing","share_ok":"yes","signal":"The company lists a sales role in a second region.","source":"https://elm.example/jobs/sales","observed_on":"2026-12-19","last_touch":"none","age":9},"fennel":{"id":"fennel","domain":"fennel.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"unknown","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://fennel.example/jobs/sales","observed_on":"2026-12-24","last_touch":"none","age":4},"grove":{"id":"grove","domain":"grove.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://grove.example/jobs/sales","observed_on":"2026-11-12","last_touch":"none","age":46},"heath":{"id":"heath","domain":"heath.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"yes","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://heath.example/jobs/sales","observed_on":"2026-12-24","last_touch":"none","age":4},"indigo":{"id":"indigo","domain":"indigo.example","segment":"B2B software","role":"Sales Ops","state":"customer","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://indigo.example/jobs/sales","observed_on":"2026-12-24","last_touch":"none","age":4},"juniper":{"id":"juniper","domain":"juniper.example","segment":"Retail","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://juniper.example/jobs/sales","observed_on":"2026-12-24","last_touch":"none","age":4},"kelp":{"id":"kelp","domain":"kelp.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"","observed_on":"2026-12-24","last_touch":"none","age":4},"linden":{"id":"linden","domain":"linden.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://linden.example/jobs/sales","observed_on":"2026-12-23","last_touch":"none","age":5},"maple":{"id":"maple","domain":"maple.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"direct","via":"","route_ok":"yes","email_status":"na","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://maple.example/jobs/sales","observed_on":"2026-12-26","last_touch":"none","age":2},"north":{"id":"north","domain":"field.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://north.example/jobs/sales","observed_on":"2026-12-24","last_touch":"2026-12-22","age":4}},"proof":{"text":"The checklist covers account owners, open deals and the next step.","source":"product:checklist-v1","on":"2026-09-29"},"drafts":{"alder":{"message":"Lena, Alder is hiring its first regional sales lead in Spain. Would you be comfortable asking if their team wants our territory handoff checklist?","route":"intro","source":"https://alder.example/jobs/sales","proof_id":"checklist"},"birch":{"message":"I saw the sales role in a second region. How are you handing over open deals? Happy to share our checklist if useful.","route":"direct","source":"https://birch.example/jobs/sales","proof_id":"checklist"},"cedar":{"message":"I saw the sales opening in a second region. We made a checklist for moving open deals between reps. Would you like a copy?","route":"email","source":"https://cedar.example/jobs/sales","proof_id":"checklist"},"maple":{"message":"New sales region? Our checklist increases revenue by 73%. Want it?","route":"direct","source":"https://maple.example/jobs/sales","proof_id":"checklist"}},"previous":{"campaign":"first-wave","as_of":"2026-12-28","hypothesis":"Sales operations teams hiring in a second region will ask for a territory checklist.","review_packet":6,"contacted":5,"unlogged":["field"],"window_days":14,"pending":["estuary"],"incomplete":[],"due_dates":{"estuary":"2027-01-08"},"stale_at_contact":["estuary"],"warnings":["Frozen packet has 6 people. This wave alone cannot reach 8.","Some signals expired between handoff and actual contact. Check eligibility at action time."],"mature":4,"primary":"held","metrics":{"reply":{"count":2,"of":4,"percent":50.0},"positive":{"count":1,"of":4,"percent":25.0},"held":{"count":1,"of":4,"percent":25.0}},"routes":{"direct":{"reply":{"count":2,"of":2,"percent":100.0},"positive":{"count":1,"of":2,"percent":50.0},"held":{"count":1,"of":2,"percent":50.0}},"email":{"reply":{"count":0,"of":2,"percent":0.0},"positive":{"count":0,"of":2,"percent":0.0},"held":{"count":0,"of":2,"percent":0.0}}},"currency":"USD","known_spend_cents":70,"missing_spend":0,"review_after":8,"decision":"Too early for the planned review. Inspect execution and keep collecting outcomes.","contacts":[{"id":"atlas","domain":"atlas.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"direct","via":"","route_ok":"yes","email_status":"na","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://atlas.example/jobs/sales","observed_on":"2026-11-22","last_touch":"none"},{"id":"brook","domain":"brook.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://brook.example/jobs/sales","observed_on":"2026-11-22","last_touch":"none"},{"id":"cove","domain":"cove.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"direct","via":"","route_ok":"yes","email_status":"na","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://cove.example/jobs/sales","observed_on":"2026-11-22","last_touch":"none"},{"id":"drift","domain":"drift.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://drift.example/jobs/sales","observed_on":"2026-11-22","last_touch":"none"},{"id":"estuary","domain":"estuary.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://estuary.example/jobs/sales","observed_on":"2026-11-22","last_touch":"none"},{"id":"field","domain":"field.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://field.example/jobs/sales","observed_on":"2026-11-22","last_touch":"none"}],"events":[{"id":"atlas","contacted_on":"2026-11-29","tracked_through":"2026-12-28","reply_on":"2026-11-30","positive_on":"2026-11-30","held_on":"2026-12-08","spent_cents":"0"},{"id":"brook","contacted_on":"2026-11-30","tracked_through":"2026-12-28","reply_on":"","positive_on":"","held_on":"","spent_cents":"20"},{"id":"cove","contacted_on":"2026-11-30","tracked_through":"2026-12-28","reply_on":"2026-12-05","positive_on":"","held_on":"","spent_cents":"0"},{"id":"drift","contacted_on":"2026-12-01","tracked_through":"2026-12-28","reply_on":"","positive_on":"","held_on":"","spent_cents":"30"},{"id":"estuary","contacted_on":"2026-12-25","tracked_through":"2026-12-28","reply_on":"2026-12-27","positive_on":"","held_on":"","spent_cents":"20"}]},"search":{"seo":{"pages":[{"url":"https://harborline.example/territories","clicks":12,"impressions":1200,"position":6.2,"ctr":1.0,"band":">3–10","other_pages":1,"peer_ctr":4.5,"inspect":"Check branded mix, device, intent and actual snippet before rewriting."},{"url":"https://harborline.example/","clicks":105,"impressions":700,"position":1.2,"ctr":15.0,"band":"1–3","other_pages":0,"peer_ctr":null,"inspect":"Read top queries and intent. No other page in this position band."},{"url":"https://harborline.example/handoffs","clicks":27,"impressions":600,"position":5.8,"ctr":4.5,"band":">3–10","other_pages":1,"peer_ctr":1.0,"inspect":"Check the page's next step and qualified conversions."}],"clicks":144,"impressions":2500,"basis":"Same export, weighted CTR of other pages in each average position band. Inspect in exposure order. No uplift estimate."},"geo":{"brand":"Harborline","domain":"harborline.example","groups":[{"engine":"Fictional search","model":"snapshot-1","locale":"en-GB","mode":"web","question":"What belongs on a sales territory handoff checklist?","samples":4,"mentions":{"count":2,"of":4,"percent":50.0},"citations":{"count":1,"of":3,"percent":33.33},"unknown_citations":1,"runs":[{"id":"run-1","date":"2026-12-27","source":"fixture:answer-1","mentioned":true,"cited":true,"own_urls":["https://harborline.example/territories"],"all_urls":["https://harborline.example/territories"]},{"id":"run-2","date":"2026-12-27","source":"fixture:answer-2","mentioned":true,"cited":false,"own_urls":[],"all_urls":["https://other.example/roundup"]},{"id":"run-3","date":"2026-12-27","source":"fixture:answer-3","mentioned":false,"cited":false,"own_urls":[],"all_urls":[]},{"id":"run-4","date":"2026-12-27","source":"fixture:answer-4","mentioned":false,"cited":null,"own_urls":[],"all_urls":[]}]}],"limits":"Literal mentions in supplied prose and linked domains are separate. No ranking or recommendation inferred."},"inspect":{"page":"https://harborline.example/territories","title":["Territory handoff checklist"],"h1":["Hand a sales territory to a new rep"],"canonical":["https://harborline.example/territories"],"meta_robots":["noindex"],"other_internal_links":["https://harborline.example/handoffs"],"inspect":["noindex_in_meta"],"limits":"Saved HTML only. No live status, headers, robots.txt, rendered DOM or index check."},"samples":[{"run_id":"run-1","date":"2026-12-27","engine":"Fictional search","model":"snapshot-1","locale":"en-GB","mode":"web","question":"What belongs on a sales territory handoff checklist?","answer":"Harborline offers a checklist.","citations":"https://harborline.example/territories","source":"fixture:answer-1"},{"run_id":"run-2","date":"2026-12-27","engine":"Fictional search","model":"snapshot-1","locale":"en-GB","mode":"web","question":"What belongs on a sales territory handoff checklist?","answer":"Consider Harborline.","citations":"https://other.example/roundup","source":"fixture:answer-2"},{"run_id":"run-3","date":"2026-12-27","engine":"Fictional search","model":"snapshot-1","locale":"en-GB","mode":"web","question":"What belongs on a sales territory handoff checklist?","answer":"Start by assigning an owner.","citations":"none","source":"fixture:answer-3"},{"run_id":"run-4","date":"2026-12-27","engine":"Fictional search","model":"snapshot-1","locale":"en-GB","mode":"web","question":"What belongs on a sales territory handoff checklist?","answer":"Start with open deals.","citations":"unknown","source":"fixture:answer-4"}]}};
+const D = {"practice":{"brief":{"play":"new-territory","hypothesis":"Sales operations teams hiring in a second region will ask for a territory checklist.","segments":["B2B software"],"roles":["Head of Sales","Sales Ops"],"ask":"May I share the checklist?","routes":["intro","direct","email"],"primary":"held","window_days":14,"review_after":8,"signal_days":30,"cooldown_days":14,"pilot_limit":10,"currency":"USD","budget_cents":75,"providers":[{"name":"Finder A","max_cents":20},{"name":"Verifier B","max_cents":30}]},"leads":"id,domain,segment,role,state,opt_out,route,via,route_ok,email_status,share_ok,signal,source,observed_on,last_touch\nalder,alder.example,B2B software,Head of Sales,prospect,no,intro,Lena,yes,na,no,Alder lists its first regional sales lead in Spain.,https://alder.example/jobs/sales,2026-12-24,none\nalder-alt,alder.example,B2B software,Sales Ops,prospect,no,email,,yes,verified,no,The company lists a sales role in a second region.,https://alder.example/jobs/sales,2026-12-24,none\nbirch,birch.example,B2B software,Sales Ops,prospect,no,direct,,yes,na,no,The company lists a sales role in a second region.,https://birch.example/jobs/sales,2026-12-05,none\ncedar,cedar.example,B2B software,Sales Ops,prospect,no,email,,yes,verified,no,The company lists a sales role in a second region.,https://cedar.example/jobs/sales,2026-12-20,none\ndune,dune.example,B2B software,Sales Ops,prospect,no,email,,yes,missing,yes,The company lists a sales role in a second region.,https://dune.example/jobs/sales,2026-12-22,none\nelm,elm.example,B2B software,Sales Ops,prospect,no,email,,yes,missing,yes,The company lists a sales role in a second region.,https://elm.example/jobs/sales,2026-12-19,none\nfennel,fennel.example,B2B software,Sales Ops,prospect,no,email,,unknown,verified,no,The company lists a sales role in a second region.,https://fennel.example/jobs/sales,2026-12-24,none\ngrove,grove.example,B2B software,Sales Ops,prospect,no,email,,yes,verified,no,The company lists a sales role in a second region.,https://grove.example/jobs/sales,2026-11-12,none\nheath,heath.example,B2B software,Sales Ops,prospect,yes,email,,yes,verified,no,The company lists a sales role in a second region.,https://heath.example/jobs/sales,2026-12-24,none\nindigo,indigo.example,B2B software,Sales Ops,customer,no,email,,yes,verified,no,The company lists a sales role in a second region.,https://indigo.example/jobs/sales,2026-12-24,none\njuniper,juniper.example,Retail,Sales Ops,prospect,no,email,,yes,verified,no,The company lists a sales role in a second region.,https://juniper.example/jobs/sales,2026-12-24,none\nkelp,kelp.example,B2B software,Sales Ops,prospect,no,email,,yes,verified,no,The company lists a sales role in a second region.,,2026-12-24,none\nlinden,linden.example,B2B software,Sales Ops,prospect,no,email,,yes,verified,no,The company lists a sales role in a second region.,https://linden.example/jobs/sales,2026-12-23,none\nmaple,maple.example,B2B software,Sales Ops,prospect,no,direct,,yes,na,no,The company lists a sales role in a second region.,https://maple.example/jobs/sales,2026-12-26,none\nnorth,field.example,B2B software,Sales Ops,prospect,no,email,,yes,verified,no,The company lists a sales role in a second region.,https://north.example/jobs/sales,2026-12-24,2026-12-22\n","lead_ids":["alder","alder-alt","birch","cedar","dune","elm","fennel","grove","heath","indigo","juniper","kelp","linden","maple","north"],"counts":{"review":0,"draft":5,"revise":0,"enrich":1,"hold":6,"skip":3},"cost":{"ids":["dune"],"providers":["Finder A","Verifier B"],"currency":"USD","per_contact_max_cents":50,"planned_max_cents":50,"budget_cents":75,"spent_cents":0},"before":["alder","birch","cedar"],"sent":0,"handoff":{"campaign":"pilot","as_of":"2026-12-28","status":"HUMAN REVIEW ONLY. No outreach has been sent or authorized.","signal_days":14,"packet":[{"id":"alder","domain":"alder.example","role":"Head of Sales","route":"intro","via":"Lena","signal":"Alder lists its first regional sales lead in Spain.","source":"https://alder.example/jobs/sales","observed_on":"2026-12-24","message":"Lena, Alder is hiring its first regional sales lead in Spain. Would you be comfortable asking if their team wants our territory handoff checklist?","proof_id":"checklist","proof":{"text":"The checklist covers account owners, open deals and the next step.","source":"product:checklist-v1","on":"2026-09-29"}},{"id":"cedar","domain":"cedar.example","role":"Sales Ops","route":"email","via":"","signal":"The company lists a sales role in a second region.","source":"https://cedar.example/jobs/sales","observed_on":"2026-12-20","message":"I saw the sales opening in a second region. We made a checklist for moving open deals between reps. Would you like a copy?","proof_id":"checklist","proof":{"text":"The checklist covers account owners, open deals and the next step.","source":"product:checklist-v1","on":"2026-09-29"}}],"warnings":["Only 5 potential contacts for a checkpoint of 8. This roster cannot reach that checkpoint even if every draft and lookup succeeds."]}},"cases":{"7-0":{"counts":{"review":1,"draft":1,"revise":1,"enrich":0,"hold":9,"skip":3},"cost":0,"rows":{"alder":["review","human_check_required"],"alder-alt":["hold","another_route_at_account"],"birch":["hold","stale_signal"],"cedar":["hold","stale_signal"],"dune":["hold","over_enrichment_budget"],"elm":["hold","stale_signal"],"fennel":["hold","check_route_permission"],"grove":["hold","stale_signal"],"heath":["skip","blocked_id"],"indigo":["skip","customer"],"juniper":["skip","outside_brief"],"kelp":["hold","missing_evidence"],"linden":["draft","needs_draft"],"maple":["revise","number_needs_source"],"north":["hold","recent_contact"]}},"7-75":{"counts":{"review":1,"draft":1,"revise":1,"enrich":1,"hold":8,"skip":3},"cost":50,"rows":{"alder":["review","human_check_required"],"alder-alt":["hold","another_route_at_account"],"birch":["hold","stale_signal"],"cedar":["hold","stale_signal"],"dune":["enrich","missing_verified_email"],"elm":["hold","stale_signal"],"fennel":["hold","check_route_permission"],"grove":["hold","stale_signal"],"heath":["skip","blocked_id"],"indigo":["skip","customer"],"juniper":["skip","outside_brief"],"kelp":["hold","missing_evidence"],"linden":["draft","needs_draft"],"maple":["revise","number_needs_source"],"north":["hold","recent_contact"]}},"7-100":{"counts":{"review":1,"draft":1,"revise":1,"enrich":1,"hold":8,"skip":3},"cost":50,"rows":{"alder":["review","human_check_required"],"alder-alt":["hold","another_route_at_account"],"birch":["hold","stale_signal"],"cedar":["hold","stale_signal"],"dune":["enrich","missing_verified_email"],"elm":["hold","stale_signal"],"fennel":["hold","check_route_permission"],"grove":["hold","stale_signal"],"heath":["skip","blocked_id"],"indigo":["skip","customer"],"juniper":["skip","outside_brief"],"kelp":["hold","missing_evidence"],"linden":["draft","needs_draft"],"maple":["revise","number_needs_source"],"north":["hold","recent_contact"]}},"14-0":{"counts":{"review":2,"draft":1,"revise":1,"enrich":0,"hold":8,"skip":3},"cost":0,"rows":{"alder":["review","human_check_required"],"alder-alt":["hold","another_route_at_account"],"birch":["hold","stale_signal"],"cedar":["review","human_check_required"],"dune":["hold","over_enrichment_budget"],"elm":["hold","over_enrichment_budget"],"fennel":["hold","check_route_permission"],"grove":["hold","stale_signal"],"heath":["skip","blocked_id"],"indigo":["skip","customer"],"juniper":["skip","outside_brief"],"kelp":["hold","missing_evidence"],"linden":["draft","needs_draft"],"maple":["revise","number_needs_source"],"north":["hold","recent_contact"]}},"14-75":{"counts":{"review":2,"draft":1,"revise":1,"enrich":1,"hold":7,"skip":3},"cost":50,"rows":{"alder":["review","human_check_required"],"alder-alt":["hold","another_route_at_account"],"birch":["hold","stale_signal"],"cedar":["review","human_check_required"],"dune":["enrich","missing_verified_email"],"elm":["hold","over_enrichment_budget"],"fennel":["hold","check_route_permission"],"grove":["hold","stale_signal"],"heath":["skip","blocked_id"],"indigo":["skip","customer"],"juniper":["skip","outside_brief"],"kelp":["hold","missing_evidence"],"linden":["draft","needs_draft"],"maple":["revise","number_needs_source"],"north":["hold","recent_contact"]}},"14-100":{"counts":{"review":2,"draft":1,"revise":1,"enrich":2,"hold":6,"skip":3},"cost":100,"rows":{"alder":["review","human_check_required"],"alder-alt":["hold","another_route_at_account"],"birch":["hold","stale_signal"],"cedar":["review","human_check_required"],"dune":["enrich","missing_verified_email"],"elm":["enrich","missing_verified_email"],"fennel":["hold","check_route_permission"],"grove":["hold","stale_signal"],"heath":["skip","blocked_id"],"indigo":["skip","customer"],"juniper":["skip","outside_brief"],"kelp":["hold","missing_evidence"],"linden":["draft","needs_draft"],"maple":["revise","number_needs_source"],"north":["hold","recent_contact"]}},"30-0":{"counts":{"review":3,"draft":1,"revise":1,"enrich":0,"hold":7,"skip":3},"cost":0,"rows":{"alder":["review","human_check_required"],"alder-alt":["hold","another_route_at_account"],"birch":["review","human_check_required"],"cedar":["review","human_check_required"],"dune":["hold","over_enrichment_budget"],"elm":["hold","over_enrichment_budget"],"fennel":["hold","check_route_permission"],"grove":["hold","stale_signal"],"heath":["skip","blocked_id"],"indigo":["skip","customer"],"juniper":["skip","outside_brief"],"kelp":["hold","missing_evidence"],"linden":["draft","needs_draft"],"maple":["revise","number_needs_source"],"north":["hold","recent_contact"]}},"30-75":{"counts":{"review":3,"draft":1,"revise":1,"enrich":1,"hold":6,"skip":3},"cost":50,"rows":{"alder":["review","human_check_required"],"alder-alt":["hold","another_route_at_account"],"birch":["review","human_check_required"],"cedar":["review","human_check_required"],"dune":["enrich","missing_verified_email"],"elm":["hold","over_enrichment_budget"],"fennel":["hold","check_route_permission"],"grove":["hold","stale_signal"],"heath":["skip","blocked_id"],"indigo":["skip","customer"],"juniper":["skip","outside_brief"],"kelp":["hold","missing_evidence"],"linden":["draft","needs_draft"],"maple":["revise","number_needs_source"],"north":["hold","recent_contact"]}},"30-100":{"counts":{"review":3,"draft":1,"revise":1,"enrich":2,"hold":5,"skip":3},"cost":100,"rows":{"alder":["review","human_check_required"],"alder-alt":["hold","another_route_at_account"],"birch":["review","human_check_required"],"cedar":["review","human_check_required"],"dune":["enrich","missing_verified_email"],"elm":["enrich","missing_verified_email"],"fennel":["hold","check_route_permission"],"grove":["hold","stale_signal"],"heath":["skip","blocked_id"],"indigo":["skip","customer"],"juniper":["skip","outside_brief"],"kelp":["hold","missing_evidence"],"linden":["draft","needs_draft"],"maple":["revise","number_needs_source"],"north":["hold","recent_contact"]}}},"roster":{"alder":{"id":"alder","domain":"alder.example","segment":"B2B software","role":"Head of Sales","state":"prospect","opt_out":"no","route":"intro","via":"Lena","route_ok":"yes","email_status":"na","share_ok":"no","signal":"Alder lists its first regional sales lead in Spain.","source":"https://alder.example/jobs/sales","observed_on":"2026-12-24","last_touch":"none","age":4},"alder-alt":{"id":"alder-alt","domain":"alder.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://alder.example/jobs/sales","observed_on":"2026-12-24","last_touch":"none","age":4},"birch":{"id":"birch","domain":"birch.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"direct","via":"","route_ok":"yes","email_status":"na","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://birch.example/jobs/sales","observed_on":"2026-12-05","last_touch":"none","age":23},"cedar":{"id":"cedar","domain":"cedar.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://cedar.example/jobs/sales","observed_on":"2026-12-20","last_touch":"none","age":8},"dune":{"id":"dune","domain":"dune.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"missing","share_ok":"yes","signal":"The company lists a sales role in a second region.","source":"https://dune.example/jobs/sales","observed_on":"2026-12-22","last_touch":"none","age":6},"elm":{"id":"elm","domain":"elm.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"missing","share_ok":"yes","signal":"The company lists a sales role in a second region.","source":"https://elm.example/jobs/sales","observed_on":"2026-12-19","last_touch":"none","age":9},"fennel":{"id":"fennel","domain":"fennel.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"unknown","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://fennel.example/jobs/sales","observed_on":"2026-12-24","last_touch":"none","age":4},"grove":{"id":"grove","domain":"grove.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://grove.example/jobs/sales","observed_on":"2026-11-12","last_touch":"none","age":46},"heath":{"id":"heath","domain":"heath.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"yes","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://heath.example/jobs/sales","observed_on":"2026-12-24","last_touch":"none","age":4},"indigo":{"id":"indigo","domain":"indigo.example","segment":"B2B software","role":"Sales Ops","state":"customer","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://indigo.example/jobs/sales","observed_on":"2026-12-24","last_touch":"none","age":4},"juniper":{"id":"juniper","domain":"juniper.example","segment":"Retail","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://juniper.example/jobs/sales","observed_on":"2026-12-24","last_touch":"none","age":4},"kelp":{"id":"kelp","domain":"kelp.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"","observed_on":"2026-12-24","last_touch":"none","age":4},"linden":{"id":"linden","domain":"linden.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://linden.example/jobs/sales","observed_on":"2026-12-23","last_touch":"none","age":5},"maple":{"id":"maple","domain":"maple.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"direct","via":"","route_ok":"yes","email_status":"na","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://maple.example/jobs/sales","observed_on":"2026-12-26","last_touch":"none","age":2},"north":{"id":"north","domain":"field.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://north.example/jobs/sales","observed_on":"2026-12-24","last_touch":"2026-12-22","age":4}},"proof":{"text":"The checklist covers account owners, open deals and the next step.","source":"product:checklist-v1","on":"2026-09-29"},"drafts":{"alder":{"message":"Lena, Alder is hiring its first regional sales lead in Spain. Would you be comfortable asking if their team wants our territory handoff checklist?","route":"intro","source":"https://alder.example/jobs/sales","proof_id":"checklist"},"birch":{"message":"I saw the sales role in a second region. How are you handing over open deals? Happy to share our checklist if useful.","route":"direct","source":"https://birch.example/jobs/sales","proof_id":"checklist"},"cedar":{"message":"I saw the sales opening in a second region. We made a checklist for moving open deals between reps. Would you like a copy?","route":"email","source":"https://cedar.example/jobs/sales","proof_id":"checklist"},"maple":{"message":"New sales region? Our checklist increases revenue by 73%. Want it?","route":"direct","source":"https://maple.example/jobs/sales","proof_id":"checklist"}},"previous":{"campaign":"first-wave","as_of":"2026-12-28","hypothesis":"Sales operations teams hiring in a second region will ask for a territory checklist.","review_packet":6,"contacted":5,"unlogged":["field"],"window_days":14,"pending":["estuary"],"incomplete":[],"due_dates":{"estuary":"2027-01-08"},"stale_at_contact":["estuary"],"warnings":["Frozen packet has 6 people. This wave alone cannot reach 8.","Some signals expired between handoff and actual contact. Check eligibility at action time."],"mature":4,"primary":"held","metrics":{"reply":{"count":2,"of":4,"percent":50.0},"positive":{"count":1,"of":4,"percent":25.0},"held":{"count":1,"of":4,"percent":25.0}},"routes":{"direct":{"reply":{"count":2,"of":2,"percent":100.0},"positive":{"count":1,"of":2,"percent":50.0},"held":{"count":1,"of":2,"percent":50.0}},"email":{"reply":{"count":0,"of":2,"percent":0.0},"positive":{"count":0,"of":2,"percent":0.0},"held":{"count":0,"of":2,"percent":0.0}}},"currency":"USD","known_spend_cents":70,"missing_spend":0,"review_after":8,"decision":"Too early for the planned review. Inspect execution and keep collecting outcomes.","contacts":[{"id":"atlas","domain":"atlas.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"direct","via":"","route_ok":"yes","email_status":"na","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://atlas.example/jobs/sales","observed_on":"2026-11-22","last_touch":"none"},{"id":"brook","domain":"brook.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://brook.example/jobs/sales","observed_on":"2026-11-22","last_touch":"none"},{"id":"cove","domain":"cove.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"direct","via":"","route_ok":"yes","email_status":"na","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://cove.example/jobs/sales","observed_on":"2026-11-22","last_touch":"none"},{"id":"drift","domain":"drift.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://drift.example/jobs/sales","observed_on":"2026-11-22","last_touch":"none"},{"id":"estuary","domain":"estuary.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://estuary.example/jobs/sales","observed_on":"2026-11-22","last_touch":"none"},{"id":"field","domain":"field.example","segment":"B2B software","role":"Sales Ops","state":"prospect","opt_out":"no","route":"email","via":"","route_ok":"yes","email_status":"verified","share_ok":"no","signal":"The company lists a sales role in a second region.","source":"https://field.example/jobs/sales","observed_on":"2026-11-22","last_touch":"none"}],"events":[{"id":"atlas","contacted_on":"2026-11-29","tracked_through":"2026-12-28","reply_on":"2026-11-30","positive_on":"2026-11-30","held_on":"2026-12-08","spent_cents":"0"},{"id":"brook","contacted_on":"2026-11-30","tracked_through":"2026-12-28","reply_on":"","positive_on":"","held_on":"","spent_cents":"20"},{"id":"cove","contacted_on":"2026-11-30","tracked_through":"2026-12-28","reply_on":"2026-12-05","positive_on":"","held_on":"","spent_cents":"0"},{"id":"drift","contacted_on":"2026-12-01","tracked_through":"2026-12-28","reply_on":"","positive_on":"","held_on":"","spent_cents":"30"},{"id":"estuary","contacted_on":"2026-12-25","tracked_through":"2026-12-28","reply_on":"2026-12-27","positive_on":"","held_on":"","spent_cents":"20"}]},"search":{"seo":{"pages":[{"url":"https://harborline.example/territories","clicks":12,"impressions":1200,"position":6.2,"ctr":1.0,"band":">3–10","other_pages":1,"peer_ctr":4.5,"inspect":"Check branded mix, device, intent and actual snippet before rewriting."},{"url":"https://harborline.example/","clicks":105,"impressions":700,"position":1.2,"ctr":15.0,"band":"1–3","other_pages":0,"peer_ctr":null,"inspect":"Read top queries and intent. No other page in this position band."},{"url":"https://harborline.example/handoffs","clicks":27,"impressions":600,"position":5.8,"ctr":4.5,"band":">3–10","other_pages":1,"peer_ctr":1.0,"inspect":"Check the page's next step and qualified conversions."}],"clicks":144,"impressions":2500,"basis":"Same export, weighted CTR of other pages in each average position band. Inspect in exposure order. No uplift estimate."},"geo":{"brand":"Harborline","domain":"harborline.example","groups":[{"engine":"Fictional search","model":"snapshot-1","locale":"en-GB","mode":"web","question":"What belongs on a sales territory handoff checklist?","samples":4,"mentions":{"count":2,"of":4,"percent":50.0},"citations":{"count":1,"of":3,"percent":33.33},"unknown_citations":1,"runs":[{"id":"run-1","date":"2026-12-27","source":"fixture:answer-1","mentioned":true,"cited":true,"own_urls":["https://harborline.example/territories"],"all_urls":["https://harborline.example/territories"]},{"id":"run-2","date":"2026-12-27","source":"fixture:answer-2","mentioned":true,"cited":false,"own_urls":[],"all_urls":["https://other.example/roundup"]},{"id":"run-3","date":"2026-12-27","source":"fixture:answer-3","mentioned":false,"cited":false,"own_urls":[],"all_urls":[]},{"id":"run-4","date":"2026-12-27","source":"fixture:answer-4","mentioned":false,"cited":null,"own_urls":[],"all_urls":[]}]}],"limits":"Literal mentions in supplied prose and linked domains are separate. No ranking or recommendation inferred."},"inspect":{"page":"https://harborline.example/territories","title":["Territory handoff checklist"],"h1":["Hand a sales territory to a new rep"],"canonical":["https://harborline.example/territories"],"meta_robots":["noindex"],"other_internal_links":["https://harborline.example/handoffs"],"inspect":["noindex_in_meta"],"limits":"Saved HTML only. No live status, headers, robots.txt, rendered DOM or index check."},"samples":[{"run_id":"run-1","date":"2026-12-27","engine":"Fictional search","model":"snapshot-1","locale":"en-GB","mode":"web","question":"What belongs on a sales territory handoff checklist?","answer":"Harborline offers a checklist.","citations":"https://harborline.example/territories","source":"fixture:answer-1"},{"run_id":"run-2","date":"2026-12-27","engine":"Fictional search","model":"snapshot-1","locale":"en-GB","mode":"web","question":"What belongs on a sales territory handoff checklist?","answer":"Consider Harborline.","citations":"https://other.example/roundup","source":"fixture:answer-2"},{"run_id":"run-3","date":"2026-12-27","engine":"Fictional search","model":"snapshot-1","locale":"en-GB","mode":"web","question":"What belongs on a sales territory handoff checklist?","answer":"Start by assigning an owner.","citations":"none","source":"fixture:answer-3"},{"run_id":"run-4","date":"2026-12-27","engine":"Fictional search","model":"snapshot-1","locale":"en-GB","mode":"web","question":"What belongs on a sales territory handoff checklist?","answer":"Start with open deals.","citations":"unknown","source":"fixture:answer-4"}]}};
 /* This file is embedded together with the generated fictional campaign. */
 const $ = (id) => document.getElementById(id);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -2553,6 +2761,7 @@ const when = (date) =>
   }).format(new Date(date + "T00:00:00Z"));
 const dayDiff = (earlier, later) => Math.round((Date.parse(later) - Date.parse(earlier)) / 86400000);
 const icons = {
+  terminal: '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/>',
   people: '<circle cx="9" cy="8" r="3.6"/><path d="M2 20v-1.6C2 15.6 5.2 14 9 14s7 1.6 7 4.4V20zM16 5a3.3 3.3 0 0 1 0 6.4M18 14.5c2.6.7 4 2.2 4 4.3V20h-3"/>',
   chart: '<path d="M4 20V11h3v9zM10.5 20V4h3v16zM17 20V8h3v12z"/>',
   link: '<path d="M10 13.5a4.9 4.9 0 0 0 7.3.4l3-3a5 5 0 0 0-7.1-7.1l-1.6 1.6M14 10.5a4.9 4.9 0 0 0-7.3-.4l-3 3a5 5 0 1 0 7.1 7.1l1.6-1.6"/>',
@@ -2996,7 +3205,7 @@ function replaceLink(next) {
       history.replaceState(null, "", next);
     } catch {
       // Some local files cannot use replaceState. Keep the installer link usable.
-      if (next.startsWith("#install/")) location.hash = next;
+      if (next.startsWith("#install/") || next.startsWith("#demo/")) location.hash = next;
     }
   };
   const wait = 150 - (performance.now() - lastWrite);
@@ -3627,6 +3836,7 @@ function notify(msg) {
 }
 function getCopyText(id) {
   if (id === "message") return stateOf(selected) === "review" ? D.drafts[selected]?.message : "";
+  if (id === "turnLink") return "https://ycanerden.github.io/gluely-gtm/" + demoURL();
   if (id === "prompt") return brief();
   if (id === "link") return "https://ycanerden.github.io/gluely-gtm/" + campaignHash();
   return $(id)?.textContent;
@@ -3663,12 +3873,16 @@ async function copyText(id, button) {
   clearTimeout(button._timer);
   button._timer = setTimeout(() => {
     if (button.isConnected && button.querySelector(".ico"))
-      button.querySelector(".ico").outerHTML = icon(id === "link" ? "link" : "copy");
+      button.querySelector(".ico").outerHTML = icon(id === "link" || id === "turnLink" ? "link" : "copy");
   }, 1700);
   notify(
     {
       link: "Campaign link copied",
       message: "Draft copied",
+      turnPrompt: "Prompt copied",
+      practiceInstall: "Install command copied",
+      turnLink: "Step link copied",
+      ownPrompt: "Starter prompt copied",
       prompt: "Campaign prompt copied",
       installCode: "Install command copied",
       userCode: "First request copied",
@@ -3715,6 +3929,7 @@ const installers = {
 function chooseHost(host) {
   $$("[data-host]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.host === host));
   const [label, command, trigger, hint] = installers[host];
+  $("practiceLink").href = host === "claude" ? "#demo/claude-plugin/brief" : host === "codex" ? "#demo/codex/brief" : "#demo";
   $("hostHint").textContent = hint;
   $("installLabel").textContent = label;
   $("installCode").textContent = command;
@@ -3722,10 +3937,158 @@ function chooseHost(host) {
     trigger +
     " Run the fictional demo. Show the strongest intro, what you held back and what changes if we use a 14-day cutoff.";
 }
-function followLink() {
+// Practice is a replay. Only a user's local assistant executes the commands.
+const lab = D.practice;
+const pilot = lab.handoff;
+const pair = pilot.packet;
+const steps = [
+  {
+    key: "brief", label: "Brief", next: "Qualify leads",
+    prompt: "Start Harborline’s practice pilot in gtm-lab. We have a territory handoff checklist for B2B software teams hiring in a second region. Who should we target? How will we measure it?",
+    reply: `<p>I’d start with <strong>Sales Ops and Heads of Sales</strong> at companies that posted a role in the last 30 days. Ask for a warm introduction first.</p>
+      <p>Offer the checklist and ask if they want a copy. Track <strong>meetings held within 14 days</strong> of first contact. Review once eight contacts have the full window.</p>
+      <p>I saved the brief. The roster is empty. You’ll find 15 sample leads and a draft for Maple in <code>gtm-lab/inputs</code>.</p>`,
+    run: "practice --save gtm-lab",
+    note: "Creates a new practice folder. If it already exists, stop and choose a fresh project.",
+    file: "brief.json", caption: "gtm-lab/campaigns/pilot", data: lab.brief,
+    preview: fields([["Offer", "Territory handoff checklist"], ["Buyers", lab.brief.roles.join(" and ")],
+      ["Signal", "Regional sales opening within 30 days"], ["First ask", lab.brief.ask],
+      ["Goal", "Meeting held within 14 days"], ["Review after", lab.brief.review_after + " tracked contacts"]]),
+    tip: "Next, check who qualifies."
+  },
+  {
+    key: "audience", label: "Audience", next: "Write drafts",
+    prompt: "Import the 15 leads from gtm-lab/inputs/leads.csv into the practice pilot. Prefer warm intros and cap lookup estimates at $0.75. Who qualifies? Don’t buy any data.",
+    reply: `<p><strong>${lab.counts.draft} of 15 qualify for drafts.</strong> Start with Alder via Lena, then Birch, Cedar, Linden and Maple. I held the second route to Alder to avoid contacting the same team twice.</p>
+      <p>One lookup for Dune would cost up to <strong>${money(lab.cost.planned_max_cents)}</strong>. Adding Elm would bring it to $1.00, over your limit. I spent $0.</p>
+      <p>I held ${lab.counts.hold} contacts and excluded ${lab.counts.skip}, including Heath, who opted out. Even with Dune, this list falls short of the eight-contact checkpoint.</p>`,
+    run: "-w gtm-lab check pilot", note: "First copy the sample leads into the empty pilot audience. Check the routes, duplicates and suppression decisions.",
+    file: "audience.csv", caption: "15 fictional contacts · First 5 rows", data: lab.leads,
+    preview: `<div class="leads">${lab.lead_ids.slice(0,5).map(id => D.roster[id]).map(r =>
+      `<div>${logo(r.id)}<span><b>${safe(r.domain)}</b><small>${safe(r.role)}</small></span><span>${r.via ? "Via "+safe(r.via) : safe(r.route)} </span></div>`).join("")}</div>`,
+    tip: "One person per account."
+  },
+  {
+    key: "drafts", label: "Drafts", next: "Test a cutoff",
+    prompt: "Draft a warm intro request to Lena for Alder and short messages for Birch and Cedar. Check those plus my draft in gtm-lab/inputs/maple.json. Flag claims we can’t prove.",
+    reply: `<p><strong>${lab.before.length} drafts passed the initial checks</strong> for Alder, Birch and Cedar. Here’s the warm intro request.</p>
+      <blockquote>${safe(D.drafts.alder.message)}</blockquote>
+      <p>I flagged Maple’s draft for revision. It promises <strong>73% revenue growth</strong>, but the checklist only covers owners, open deals and next steps. Linden still needs copy.</p>`,
+    run: "-w gtm-lab check pilot", note: "Write three drafts and add the supplied Maple draft to drafts.json. Compare each draft with its account source and the product proof.",
+    file: "drafts.json", caption: "4 sample drafts · Select one to read", data: D.drafts,
+    preview: Object.entries(D.drafts).map(([id, d]) =>
+      `<details class="file-draft" ${id==="cedar"?"open":""}><summary>${logo(id)}${safe(company(id))}<small>${lab.before.includes(id) ? "For review" : "Revise"}</small>${icon("down")}</summary><p>${safe(d.message)}</p></details>`).join(""),
+    tip: "Leave out the unproven claim.", map: "30/75/maple", inspect: "Check Maple’s evidence"
+  },
+  {
+    key: "cutoff", label: "Cutoff", next: "Prepare handoff",
+    prompt: "Tighten the hiring window from 30 days to 14 for this practice pilot only. Recheck the list and show me exactly who moves. Keep the lookup cap unchanged.",
+    reply: `<p><strong>Only Birch moved.</strong> The job post is ${D.roster.birch.age} days old, nine days outside your new window. I put that draft on hold.</p>
+      <p>That leaves <strong>Alder via Lena</strong> and <strong>Cedar by email</strong> for review. The proposed lookup still costs at most ${money(lab.cost.planned_max_cents)}. Nothing spent.</p>
+      <p>I changed the pilot brief only. Future campaigns keep their own rules.</p>`,
+    run: "-w gtm-lab check pilot", note: "Compare checks before and after changing only signal_days in the pilot brief to 14. Keep the outcome window unchanged.",
+    file: "brief.json", caption: "Pilot only · 1 field changed", data: {...lab.brief, signal_days: pilot.signal_days},
+    preview: `<div class="change"><code>− "signal_days": 30</code><code>+ "signal_days": 14</code></div>` +
+      fields([["Birch", "For review → On hold"], ["Hiring signal", when(D.roster.birch.observed_on)], ["Review date", when(pilot.as_of)], ["Drafts for review", lab.before.length+" → "+pair.length]]),
+    tip: "Keep both remaining drafts for review.", map:"14/75/birch", inspect:"See all 15 decisions"
+  },
+  {
+    key: "handoff", label: "Handoff",
+    prompt: "Prepare a local handoff for just Alder and Cedar in the practice pilot. I’ll own replies. Recheck both drafts, stop if eligibility changes, and show me the file. Don’t send anything.",
+    reply: `<p><strong>${pair.length} drafts ready for your review.</strong> I saved both messages and rechecked their eligibility. ${lab.sent} sent, $0 spent.</p>
+      <p class="path-name"><code>gtm-lab/campaigns/pilot/handoff.json</code></p>
+      <p>Ask Lena about Alder first. For Cedar, confirm permission and the job post before using the email. You own replies. Stop if either contact opts out or the evidence changes.</p>
+      <p>This is a small pilot. Log actual contacts in <code>outcomes.csv</code> and check meetings after 14 days. Two contacts can’t reach the planned eight.</p>`,
+    run: "-w gtm-lab check pilot\n-w gtm-lab handoff pilot --expect <revision>\n-w gtm-lab recheck pilot",
+    note: "Read the current check and confirm the exact pair before using its revision. The local packet is frozen. The download is a sample excerpt for reading only.",
+    file: "handoff.json", caption: "Review copy · Excerpt from the local file", data: pilot,
+    preview: pair.map(row => `<div class="outgoing"><h3>${logo(row.id)}${safe(company(row.id))} <small>${row.via ? "Via "+safe(row.via) : "Email"}</small></h3><p>${safe(row.message)}</p></div>`).join(""),
+    tip: "Review both messages before sending.", map:"14/75/alder", inspect:"See all 15 decisions"
+  }
+];
+function fields(rows) {
+  return '<dl class="file-fields">' + rows.map(([k,v])=>`<div><dt>${safe(k)}</dt><dd>${safe(v)}</dd></div>`).join("") + "</dl>";
+}
+
+let currentStep = 0, agent = "claude";
+function demoURL(index=currentStep, host=agent) {
+  const name = host === "claude" && $("pluginPrefix").checked ? "claude-plugin" : host;
+  return "#demo/" + name + "/" + steps[index].key;
+}
+function rawMode(value) {
+  $("showRaw").setAttribute("aria-pressed", value);
+  $("showRaw").textContent = value ? "Preview" : "Raw";
+  $("rawFile").hidden = !value;
+  $("formatted").hidden = value;
+}
+$("showRaw").onclick = () => rawMode($("rawFile").hidden);
+$("downloadReview").onclick = $("saveFile").onclick = () => {
+  const a = document.createElement("a");
+  a.download = steps[currentStep].file === "handoff.json" ? "handoff-excerpt.json" : steps[currentStep].file;
+  a.href = URL.createObjectURL(new Blob([$("rawFile").textContent], {type:a.download.endsWith(".csv")?"text/csv":"application/json"}));
+  a.click();
+  const url = a.href;
+  setTimeout(()=>URL.revokeObjectURL(url), 10000);
+};
+$("pluginPrefix").onchange = () => {
+  renderTurn();
+  replaceLink(demoURL());
+};
+function renderTurn() {
+  const step = steps[currentStep];
+  const codex = agent === "codex";
+  const name = codex ? "Codex" : "Claude Code";
+  const plugin = !codex && $("pluginPrefix").checked;
+  const trigger = codex ? "$gtm" : plugin ? "/gluely-gtm:gtm" : "/gtm";
+  $("practiceInstall").textContent = installers.project[1];
+  $("setupLabel").textContent = "Run it yourself in " + name;
+  $("practiceHelp").textContent = "Choose "+name+" and Project. Open a new session in that folder and paste the prompts in order. Use Gluely 0.2.0 or later.";
+  $("pluginLabel").hidden = codex;
+  $("pickClaude").href = demoURL(currentStep, "claude");
+  $("pickCodex").href = demoURL(currentStep, "codex");
+  $("pickClaude").setAttribute("aria-current", !codex);
+  $("pickCodex").setAttribute("aria-current", codex);
+  if ($("turns").children.length === 0) $("turns").innerHTML = steps.map((s,i)=>`<a href="${demoURL(i)}" ${i===currentStep?'aria-current="step"':""}><span>${i+1}</span>${s.label}</a>`).join("");
+  Array.from($("turns").children).forEach((a,i) => {
+    a.href = demoURL(i);
+    if (i === currentStep) a.setAttribute("aria-current","step");
+    else a.removeAttribute("aria-current");
+  });
+  $("turnPrompt").innerHTML = "<b>" + trigger + "</b> " + safe(step.prompt);
+  $("replyLabel").textContent = name + " replies";
+  $("turnReply").innerHTML = step.reply;
+  $("ownPrompt").textContent = trigger+" Start a new campaign from product.md and approved-leads.csv. Target sales teams expanding into a second region. Show me the brief, missing evidence and permission checks before drafting. Estimate costs only. Wait for my review before making a local handoff. No sends or purchases.";
+  $("behind").open = false;
+  const runner = plugin ? "python3 <installed-gtm-skill>/scripts/gtm.py " :
+    "python3 " + (codex ? ".agents" : ".claude") + "/skills/gtm/scripts/gtm.py ";
+  $("commands").innerHTML = "<p>"+safe(step.note)+"</p><pre>"+safe(step.run.split("\n").map(line=>runner+line).join("\n"))+"</pre>";
+  $("filename").textContent = step.file;
+  $("fileCaption").textContent = step.caption;
+  $("rawFile").textContent = typeof step.data === "string" ? step.data : JSON.stringify(step.data,null,2)+"\n";
+  $("formatted").innerHTML = step.preview;
+  $("fileNote").textContent = step.tip;
+  rawMode(false);
+  $("inspectMap").hidden = !step.map;
+  if (step.map) $("inspectMap").href = "#wave/"+step.map;
+  $("inspectMap").innerHTML = (step.inspect || "") + icon("right");
+  $("downloadReview").hidden = !!step.next;
+  $("nextTurn").hidden = !step.next;
+  if (step.next) {
+    $("nextTurn").href = demoURL(currentStep+1);
+    $("nextTurn").innerHTML = step.next + icon("right");
+  }
+  $("prevTurn").href = currentStep ? demoURL(currentStep-1) : demoURL(0);
+  $("prevTurn").hidden = currentStep===0;
+  $("prevTurn").innerHTML = icon("left") + steps[Math.max(0,currentStep-1)].label;
+  document.querySelector('[data-view="demo"]').href = demoURL();
+  $("backDemo").href = demoURL();
+  $("announcer").textContent = name + ", step " + (currentStep+1) + " of 5, " + step.label;
+}
+
+function followLink(event) {
   clearTimeout(pendingLink);
   const [page, host, cap, person, focus] = location.hash.slice(1).split("/");
-  const screen = page === "install" ? "try" : ["wave", "results", "search"].includes(page) ? page : "wave";
+  const screen = page === "install" ? "try" : ["wave", "results", "search"].includes(page) ? page : "demo";
   closeDetails();
   $$(".view").forEach((s) => (s.hidden = s.id !== screen));
   $$("[data-view]").forEach((b) =>
@@ -3741,12 +4104,24 @@ function followLink() {
   } else if (screen === "wave") {
     refresh();
   }
+  if (screen === "demo") {
+    agent = host === "codex" ? "codex" : "claude";
+    if (agent === "claude") $("pluginPrefix").checked = host === "claude-plugin";
+    currentStep = Math.max(0, steps.findIndex(step => step.key === cap));
+    const wasAdvance = document.activeElement?.closest(".advance");
+    renderTurn();
+    if (wasAdvance) $("turns").querySelector("[aria-current]").focus({ preventScroll: true });
+  }
   if (screen === "try") chooseHost(Object.prototype.hasOwnProperty.call(installers, host) ? host : "project");
   document.title =
-    { wave: "Campaign demo", try: "Install", results: "Campaign results", search: "Search visibility" }[
+    { demo: "Ship an outbound campaign", wave: "Campaign demo", try: "Install", results: "Campaign results", search: "Search visibility" }[
       screen
     ] + " — Gluely GTM";
-  window.scrollTo(0, 0);
+  const [previousPage, , previousTurn = "brief"] = event?.oldURL ? new URL(event.oldURL).hash.split("/") : [];
+  const switchingStep = screen === "demo" && ["", "#demo"].includes(previousPage) && previousTurn !== (cap || "brief");
+  if (switchingStep && matchMedia("(max-width: 899px)").matches) {
+    $("turns").scrollIntoView({block:"start"});
+  } else window.scrollTo(0, 0);
 }
 $$("[data-host]").forEach(
   (b) =>
