@@ -442,7 +442,30 @@ function campaignHash() {
   const suffix = focus === "all" ? "" : "/" + focus;
   return "#wave/" + days + "/" + budget + "/" + (selected || "alder") + suffix;
 }
+// WebKit limits history writes. Show each decision immediately, but combine
+// bursts of changes into one address-bar update for the latest selection.
+let lastWrite = -Infinity;
+let pendingLink;
+function replaceLink(next) {
+  clearTimeout(pendingLink);
+  const from = location.hash;
+  if (next === from) return;
+  const write = () => {
+    if (location.hash !== from) return;
+    lastWrite = performance.now();
+    try {
+      history.replaceState(null, "", next);
+    } catch {
+      // Some local files cannot use replaceState. Keep the installer link usable.
+      if (next.startsWith("#install/")) location.hash = next;
+    }
+  };
+  const wait = 150 - (performance.now() - lastWrite);
+  if (wait > 0) pendingLink = setTimeout(write, Math.ceil(wait));
+  else write();
+}
 function syncCampaignLink() {
+  clearTimeout(pendingLink);
   if ($("wave").hidden) return;
   // Keep the original URL clean. File URLs can forbid history changes.
   if (
@@ -454,11 +477,7 @@ function syncCampaignLink() {
     !spotlight
   )
     return;
-  const hash = campaignHash();
-  if (location.hash === hash) return;
-  try {
-    history.replaceState(null, "", hash);
-  } catch {}
+  replaceLink(campaignHash());
 }
 function refresh(animate = false) {
   const items = visibleContacts();
@@ -1166,6 +1185,7 @@ function chooseHost(host) {
     " Run the fictional demo. Show the strongest intro, what you held back and what changes if we use a 14-day cutoff.";
 }
 function followLink() {
+  clearTimeout(pendingLink);
   const [page, host, cap, person, focus] = location.hash.slice(1).split("/");
   const screen = page === "install" ? "try" : ["wave", "results", "search"].includes(page) ? page : "wave";
   closeDetails();
@@ -1194,14 +1214,7 @@ $$("[data-host]").forEach(
   (b) =>
     (b.onclick = () => {
       chooseHost(b.dataset.host);
-      const next = "#install/" + b.dataset.host;
-      if (location.protocol === "file:") {
-        try {
-          history.replaceState(null, "", next);
-        } catch {
-          location.hash = next;
-        }
-      } else history.replaceState(null, "", next);
+      replaceLink("#install/" + b.dataset.host);
     })
 );
 document.querySelector(".skip").onclick = (e) => {

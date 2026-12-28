@@ -52,6 +52,8 @@ Edit [the HTML template](tools/demo-template.html), [styles](tools/demo.css) or 
 - Check **Results**, **Search visibility** and each installation method. Verify that copied commands match the [install guide](INSTALL.md).
 - To update the README preview, capture the `#wave/14/75/birch` view of the rebuilt file at 1280 × 920 CSS pixels. Include only fictional data.
 
+If you have Playwright and its WebKit browser installed, run `node --test tests/replay.browser.cjs` to check rapid selection changes, navigation and installer links. The test serves the local demo in memory.
+
 The [product brief](PRODUCT.md) and [design guide](DESIGN.md) describe the intended experience. The Gluely icon comes from [this vector](assets/icon.svg). The variable Latin font is [Geist](https://github.com/vercel/geist-font) from `@fontsource-variable/geist` 6.0.1, under the [SIL Open Font License](assets/fonts/OFL.txt). Its license travels with the offline page.
 
 ## What to include for review
