@@ -1,0 +1,29 @@
+{
+  "id": "warm-intro",
+  "name": "Ask for a warm introduction",
+  "why": "A current relationship connects a colleague to the buyer. A concrete recent event makes the timing worth checking.",
+  "brief": {
+    "hypothesis": "A timely request to a known connector will lead to a held conversation with a relevant buyer.",
+    "ask": "Would you be comfortable checking whether an introduction would be useful?",
+    "routes": [
+      "intro"
+    ],
+    "primary": "held",
+    "signal_days": 30,
+    "cooldown_days": 21,
+    "window_days": 21,
+    "review_after": 5,
+    "pilot_limit": 5
+  },
+  "inputs": [
+    "A confirmed connector and buyer at the current company",
+    "A dated event that matters to the buyer",
+    "A helpful resource that can be forwarded without exposing internal notes"
+  ],
+  "hold": "A shared connection with no evidence of an actual relationship is insufficient. Verify the relationship first.",
+  "measurement": "Start the clock when the operator actually asks the connector. Count a meeting only when held with the target buyer.",
+  "example": {
+    "proceed": "A colleague worked with the buyer on a recent migration and confirmed a current relationship. The buyer's team published a relevant opening.",
+    "stop": "The two people share a network connection. Nobody recalls a conversation."
+  }
+}

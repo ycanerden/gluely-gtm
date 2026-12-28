@@ -1,0 +1,30 @@
+{
+  "id": "event-followup",
+  "name": "Follow up on a promise",
+  "why": "A teammate made a specific promise in a recent conversation. Close the loop in the channel that the person agreed to.",
+  "brief": {
+    "hypothesis": "Delivering a promised useful item promptly will lead to a substantive reply.",
+    "ask": "Does this cover the question you raised, or would a worked example help?",
+    "routes": [
+      "direct",
+      "email"
+    ],
+    "primary": "reply",
+    "signal_days": 7,
+    "cooldown_days": 0,
+    "window_days": 7,
+    "review_after": 5,
+    "pilot_limit": 5
+  },
+  "inputs": [
+    "Dated first-party note of the actual conversation",
+    "The exact item requested and the person who promised it",
+    "Explicit channel clearance and confirmation nobody else delivered the item"
+  ],
+  "hold": "A badge scan, attendee list or post like does not establish a promise. Check for an already completed follow-up.",
+  "measurement": "Contacted means the promised resource was actually delivered. Exclude automatic acknowledgments from replies. A zero-day cooldown assumes the owner has checked for duplicate fulfillment.",
+  "example": {
+    "proceed": "At a roundtable the buyer requested a worksheet and named the channel to use. The owner confirmed it is still owed.",
+    "stop": "The contact appears on the event's registration list but nobody spoke with them."
+  }
+}

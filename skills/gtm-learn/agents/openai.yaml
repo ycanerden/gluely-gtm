@@ -1,0 +1,4 @@
+interface:
+  display_name: "Replay a GTM correction"
+  short_description: "Show the impact of a rule before keeping it"
+  default_prompt: "Use $gtm-learn to show which accounts would change if our signal window were fourteen days."

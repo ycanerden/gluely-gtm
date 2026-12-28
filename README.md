@@ -1,0 +1,98 @@
+# Gluely GTM
+
+**Run your next campaign with what you learned from the last one.** Gluely gives your agent 13 skills for targeting, enrichment, outbound, SEO and AI search. Start with one command, `gtm`.
+
+[Download the interactive demo](https://github.com/ycanerden/gluely-gtm/releases/latest/download/DEMO.html) · [Suggest a play](https://github.com/ycanerden/gluely-gtm/issues/new?template=play.yml) · [Discuss a workflow](https://github.com/ycanerden/gluely-gtm/discussions)
+
+## Install
+
+**Paste this into your coding agent** in the project where you want the skills.
+
+```text
+Install Gluely GTM from https://github.com/ycanerden/gluely-gtm using INSTALL.md for this project. Keep existing skills intact. Verify all 13 skills and run the fictional demo.
+```
+
+Or choose **one** native install below. Use Git and Python 3.9+ for the full experience. No API keys or extra Python packages required.
+
+**Claude Code** · Paste into a Claude Code session.
+
+```text
+/plugin install ycanerden/gluely-gtm
+```
+
+**Codex CLI** · Run in a terminal.
+
+```sh
+codex plugin marketplace add ycanerden/gluely-gtm && codex plugin add gluely-gtm@gluely-plays
+```
+
+**Cursor** · In versions with GitHub plugin import, paste into agent chat.
+
+```text
+/add-plugin https://github.com/ycanerden/gluely-gtm
+```
+
+**Grok Build CLI** · Run in a terminal and review the trust prompt.
+
+```sh
+grok plugin install ycanerden/gluely-gtm
+```
+
+[Project-only install, updates and troubleshooting](INSTALL.md) · [Grok Bot chat version](GROK-BOT.md) · [Download ZIP](https://github.com/ycanerden/gluely-gtm/releases/latest/download/gluely-gtm.zip)
+
+## Try it in a minute
+
+Start a fresh session. Use `$gtm` in Codex, `/gluely-gtm:gtm` in the Claude Code plugin or select `gtm` in your skill picker. Then ask
+
+> Run the fictional demo. Who should I ask for an introduction? What changes if we only accept hiring signals from the last 14 days?
+
+Of 15 candidates, three have drafts ready for review. Lena can introduce you to Alder. Birch goes on hold because its hiring signal is 23 days old. Two drafts remain. The proposed lookup costs at most $0.50. Nothing was spent or sent.
+
+[![Fictional campaign showing why Birch moves to hold when a hiring signal must be 14 days old or newer](docs/preview.png)](https://github.com/ycanerden/gluely-gtm/releases/latest/download/DEMO.html)
+
+Open the downloaded [DEMO.html](https://github.com/ycanerden/gluely-gtm/releases/latest/download/DEMO.html) in a browser to change the cutoff and budget. Or run `python3 gtm.py demo` from a checkout. The sample uses only invented records.
+
+## Run a campaign
+
+You can start in plain English. Prefix these requests with the skill selector for your host.
+
+1. **Start.** “Use the product notes I supplied. Set up a private workspace for this company. Pick a pilot where we have a credible reason to contact the buyer.”
+2. **Prepare.** “Use this approved export. Prefer an introduction, show who is on hold and cap proposed lookups at $20. Explain what you would ask an enrichment provider for.”
+3. **Ship.** “Check the draft claims against sources and prepare a local review packet. Show me what you left out.” The handoff can contain fewer contacts than requested. Refresh your inputs and run `recheck` before using it.
+4. **Review.** “Here are the operator's results. How many had the full observation window? What do we know and what remains uncertain?”
+5. **Improve.** “Preview the last two weeks as our new hiring-signal rule. Show everyone who moves, including any replacement.” A preview leaves the rule unchanged.
+6. **Repeat.** “Make a fresh wave using that brief and my approved corrections. Start with this new roster.” Keep the previous handoff unchanged.
+
+For search work try “Use my Search Console Pages export and saved HTML to pick one fix. Then assess these captured AI answers to the same buyer question. Keep mentions and citations separate.”
+
+## What's in the plugin
+
+| Task | Skills |
+|---|---|
+| Choose the workflow | [gtm](skills/gtm/SKILL.md) |
+| Define the offer and pilot | [gtm-setup](skills/gtm-setup/SKILL.md), [gtm-plan](skills/gtm-plan/SKILL.md) |
+| Decide whom to reach and what to spend | [gtm-audience](skills/gtm-audience/SKILL.md), [gtm-enrich](skills/gtm-enrich/SKILL.md) |
+| Prepare a human handoff | [gtm-outbound](skills/gtm-outbound/SKILL.md), [gtm-ship](skills/gtm-ship/SKILL.md) |
+| Find failures and carry corrections forward | [gtm-review](skills/gtm-review/SKILL.md), [gtm-diagnose](skills/gtm-diagnose/SKILL.md), [gtm-learn](skills/gtm-learn/SKILL.md) |
+| Check organic and AI search | [gtm-seo](skills/gtm-seo/SKILL.md), [gtm-geo](skills/gtm-geo/SKILL.md) |
+| Turn an operator's method into a contribution | [gtm-capture](skills/gtm-capture/SKILL.md) |
+
+Use `python3 gtm.py plays` to inspect the warm introduction, regional hiring and event follow-up starters. The starter values are editable assumptions. The scripts do not decide if a buyer really qualifies or if a claim is true.
+
+## Improve it with other GTM engineers
+
+[Propose a play without writing code](https://github.com/ycanerden/gluely-gtm/issues/new?template=play.yml). Bring a trigger that worked, a tempting account you skipped and a case with missing evidence. Use invented examples only. Ask `gtm-capture` to prepare a draft before you share it.
+
+[Contributor guide](CONTRIBUTING.md) · [Report a bug](https://github.com/ycanerden/gluely-gtm/issues/new?template=bug.yml) · [Discussions](https://github.com/ycanerden/gluely-gtm/discussions) · [MIT license](LICENSE)
+
+## Data and limits
+
+- Keep private workspaces outside the distributed plugin. Each project defaults to a separate `.gtm/` folder with a local ignore file. Keep one writer at a time. This is plain local storage without access controls or encryption supplied by the toolkit.
+- The Python runner never spends credits, sends messages, verifies addresses with providers, publishes or calls external services. Handoff means a reviewable JSON file. The agent may use its own authorized read tools. Data it reads can be processed by that agent's provider.
+- The runner accepts structured files. The agent can help map a CRM export. Keep permissions, opt-outs, ownership, prior contact, claims and source dates current. Mechanical checks do not replace operator review.
+- [Optional relationship sources](skills/gtm/references/connections.md) can provide an initial shortlist. The runner also reads saved account rankings locally. Every candidate still needs verification.
+- Hard rules are scoped to a company and play. Notes and search decisions need an agent or operator to interpret them. No model is retrained. No rules move between clients automatically.
+
+[Work through both waves](docs/first-run.md) · [File contracts](skills/gtm/references/files.md) · [Search inputs](skills/gtm/references/search.md) · [Contribute a play](CONTRIBUTING.md)
+
+Gluely GTM is an independent implementation inspired by the workflow structure of [Lauren Tan’s Pstack](https://github.com/cursor/plugins/blob/main/pstack/README.md). It has no Pstack dependency.

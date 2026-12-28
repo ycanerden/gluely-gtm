@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review GTM results"
+  short_description: "Measure mature outcomes and choose the next experiment"
+  default_prompt: "Use $gtm-review to review the first wave and tell me what the data can and cannot support."

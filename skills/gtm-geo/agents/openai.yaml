@@ -1,0 +1,4 @@
+interface:
+  display_name: "Measure AI search visibility"
+  short_description: "Separate observed brand mentions from actual citations"
+  default_prompt: "Use $gtm-geo to measure mentions and linked sources for these buyer questions."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build the target list"
+  short_description: "Trace fit, timing and the best route into each account"
+  default_prompt: "Use $gtm-audience to rank my target list and show one person I should hold back."

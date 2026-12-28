@@ -1,0 +1,4 @@
+interface:
+  display_name: "Set up a GTM workspace"
+  short_description: "Reuse company facts while keeping clients separate"
+  default_prompt: "Use $gtm-setup to set up this project from my product notes and tell me which facts are missing."

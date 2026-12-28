@@ -1,0 +1,31 @@
+{
+  "id": "regional-hiring",
+  "name": "Reach an expanding team",
+  "why": "A new regional hire can reveal a workflow that is about to change. Check the original posting date and location.",
+  "brief": {
+    "hypothesis": "Ops leads staffing a new region will respond to a practical checklist for the handover.",
+    "ask": "Would it be useful if I sent the handover checklist?",
+    "routes": [
+      "intro",
+      "direct",
+      "email"
+    ],
+    "primary": "positive",
+    "signal_days": 14,
+    "cooldown_days": 14,
+    "window_days": 14,
+    "review_after": 10,
+    "pilot_limit": 10
+  },
+  "inputs": [
+    "An employer-owned role listing with original publication date",
+    "Evidence that the location is relevant to the specific offer",
+    "A buyer with responsibility for the transition"
+  ],
+  "hold": "A repost, recruiting agency listing or remote work location cannot establish expansion by itself.",
+  "measurement": "Record the first actual outreach. Count a positive reply only when the buyer accepts an offer or names a concrete next step.",
+  "example": {
+    "proceed": "The employer announced a new office and listed the team's first regional manager this week.",
+    "stop": "A syndicated job board republishes a listing that the employer closed two months ago."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "gluely-plays",
+  "description": "GTM engineering workflows for local campaign planning and review.",
+  "owner": {
+    "name": "Gluely GTM contributors"
+  },
+  "plugins": [
+    {
+      "name": "gluely-gtm",
+      "version": "0.1.0",
+      "description": "Plan and review GTM campaigns. Qualify accounts, budget enrichment, prepare outreach, check search visibility and replay corrections locally.",
+      "source": "./"
+    }
+  ]
+}

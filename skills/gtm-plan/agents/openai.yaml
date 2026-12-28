@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design a campaign"
+  short_description: "Turn a commercial goal into one testable play"
+  default_prompt: "Use $gtm-plan to plan a small pilot with an observable outcome and a stop rule."

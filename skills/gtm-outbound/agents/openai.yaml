@@ -1,0 +1,4 @@
+interface:
+  display_name: "Draft outbound"
+  short_description: "Write a sourced intro, direct note or email for review"
+  default_prompt: "Use $gtm-outbound to draft one introduction and one email using only the supplied evidence."

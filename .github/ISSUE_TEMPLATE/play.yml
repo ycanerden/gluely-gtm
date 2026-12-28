@@ -1,0 +1,45 @@
+name: Suggest a GTM play
+description: Share a decision another GTM engineer could test. No code required.
+title: "[Play] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Rebuild cases with invented names, .example domains and fictional numbers. Keep all workspaces, exports, credentials, private pricing and real message threads out.
+  - type: input
+    id: decision
+    attributes:
+      label: What decision should Gluely help make?
+      placeholder: When should we ask a teammate for an introduction after a leadership change?
+    validations:
+      required: true
+  - type: textarea
+    id: trigger
+    attributes:
+      label: What starts this play?
+      description: Explain the buyer context, the signal and the evidence you need. Include an alternative if the usual tool is unavailable.
+    validations:
+      required: true
+  - type: textarea
+    id: cases
+    attributes:
+      label: How should these three fictional cases turn out?
+      description: Include an expected action and a reason for each.
+      placeholder: |
+        Proceed — a new release confirms the appointment and an intro is available.
+        Skip — the appointment is a year old and the release is a repost.
+        Hold — the publication date is missing.
+    validations:
+      required: true
+  - type: textarea
+    id: measure
+    attributes:
+      label: How would we know it helped?
+      description: What counts, over which group and time window? Include costs or approval steps if relevant.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public examples
+      options:
+        - label: All examples are fictional and safe to share.
+          required: true

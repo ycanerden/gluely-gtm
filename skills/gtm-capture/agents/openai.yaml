@@ -1,0 +1,4 @@
+interface:
+  display_name: "Capture an operator play"
+  short_description: "Turn a real workflow into a reusable, testable play"
+  default_prompt: "Use $gtm-capture to turn an operator's last successful play and its failure case into a reusable workflow."

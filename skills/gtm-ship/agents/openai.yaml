@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prepare a GTM handoff"
+  short_description: "Check a campaign and freeze a human review packet"
+  default_prompt: "Use $gtm-ship to check this pilot, show blockers and prepare the local review packet if ready."

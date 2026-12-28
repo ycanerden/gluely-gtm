@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audit search demand"
+  short_description: "Connect a search query to a page and a qualified action"
+  default_prompt: "Use $gtm-seo to find one search page worth fixing and show me the evidence."

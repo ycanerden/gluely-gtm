@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gluely GTM"
+  short_description: "Plan, check and improve a GTM campaign"
+  default_prompt: "Use $gtm to walk me through the fictional demo and show what changes in the next wave."

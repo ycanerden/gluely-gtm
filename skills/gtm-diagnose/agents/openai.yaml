@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diagnose a GTM drop"
+  short_description: "Find the first broken step before changing a campaign"
+  default_prompt: "Use $gtm-diagnose to diagnose why meetings fell before suggesting changes to our messages."

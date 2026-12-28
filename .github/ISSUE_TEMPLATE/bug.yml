@@ -1,0 +1,35 @@
+name: Report a problem
+description: Reproduce an install issue or an incorrect decision with fictional data.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. Use the built-in demo or a small invented example. Remove usernames, private paths, secrets and business data from logs. Do not upload a workspace.
+  - type: input
+    id: environment
+    attributes:
+      label: Agent, version and operating system
+      placeholder: Codex CLI, version number, macOS, Python version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can another engineer reproduce this?
+      description: Include your install method, Gluely version and the shortest prompt or command that shows the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Give the exact error or decision after removing sensitive details.
+    validations:
+      required: true

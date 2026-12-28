@@ -1,0 +1,17 @@
+{
+  "name": "gluely-plays",
+  "plugins": [
+    {
+      "name": "gluely-gtm",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
