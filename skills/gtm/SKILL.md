@@ -7,6 +7,8 @@ description: "Use for go-to-market engineering, launching or improving a campaig
 
 Start with the business decision. If the user asks for an audit, explanation, or preview, keep it read-only. Work from the current project and supplied material. No past agents, private playbooks, external accounts or legacy CLI are assumed.
 
+**Guided practice** · For the Harborline practice pilot or its follow-ups in `gtm-lab`, follow [the five practice turns](references/practice.md) instead of the full demo. Work one requested step at a time. Never use live records in practice.
+
 **First use** · An explicit request to try the toolkit with examples means run `python3 "<this skill directory>/scripts/gtm.py" demo --json`. Explain one held row, one draft, one cost and the before/after of the proposed correction. State that the case is fictional. With no shell, walk through [the sample](references/sample.md) and label it a walkthrough. Never mix sample and live records. If a specific workspace or real files were named, work from them even when the user says “show me”.
 
 **Real work** · Read [operating rules](references/operating.md). Use the file paths relative to this SKILL.md, including the sibling skills. Read only the chosen playbook and the specialists it calls. If the person names a single task, go directly to that specialist.

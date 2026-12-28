@@ -16,6 +16,7 @@ const when = (date) =>
   }).format(new Date(date + "T00:00:00Z"));
 const dayDiff = (earlier, later) => Math.round((Date.parse(later) - Date.parse(earlier)) / 86400000);
 const icons = {
+  terminal: '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/>',
   people: '<circle cx="9" cy="8" r="3.6"/><path d="M2 20v-1.6C2 15.6 5.2 14 9 14s7 1.6 7 4.4V20zM16 5a3.3 3.3 0 0 1 0 6.4M18 14.5c2.6.7 4 2.2 4 4.3V20h-3"/>',
   chart: '<path d="M4 20V11h3v9zM10.5 20V4h3v16zM17 20V8h3v12z"/>',
   link: '<path d="M10 13.5a4.9 4.9 0 0 0 7.3.4l3-3a5 5 0 0 0-7.1-7.1l-1.6 1.6M14 10.5a4.9 4.9 0 0 0-7.3-.4l-3 3a5 5 0 1 0 7.1 7.1l1.6-1.6"/>',
@@ -459,7 +460,7 @@ function replaceLink(next) {
       history.replaceState(null, "", next);
     } catch {
       // Some local files cannot use replaceState. Keep the installer link usable.
-      if (next.startsWith("#install/")) location.hash = next;
+      if (next.startsWith("#install/") || next.startsWith("#demo/")) location.hash = next;
     }
   };
   const wait = 150 - (performance.now() - lastWrite);
@@ -1090,6 +1091,7 @@ function notify(msg) {
 }
 function getCopyText(id) {
   if (id === "message") return stateOf(selected) === "review" ? D.drafts[selected]?.message : "";
+  if (id === "turnLink") return "https://ycanerden.github.io/gluely-gtm/" + demoURL();
   if (id === "prompt") return brief();
   if (id === "link") return "https://ycanerden.github.io/gluely-gtm/" + campaignHash();
   return $(id)?.textContent;
@@ -1126,12 +1128,16 @@ async function copyText(id, button) {
   clearTimeout(button._timer);
   button._timer = setTimeout(() => {
     if (button.isConnected && button.querySelector(".ico"))
-      button.querySelector(".ico").outerHTML = icon(id === "link" ? "link" : "copy");
+      button.querySelector(".ico").outerHTML = icon(id === "link" || id === "turnLink" ? "link" : "copy");
   }, 1700);
   notify(
     {
       link: "Campaign link copied",
       message: "Draft copied",
+      turnPrompt: "Prompt copied",
+      practiceInstall: "Install command copied",
+      turnLink: "Step link copied",
+      ownPrompt: "Starter prompt copied",
       prompt: "Campaign prompt copied",
       installCode: "Install command copied",
       userCode: "First request copied",
@@ -1178,6 +1184,7 @@ const installers = {
 function chooseHost(host) {
   $$("[data-host]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.host === host));
   const [label, command, trigger, hint] = installers[host];
+  $("practiceLink").href = host === "claude" ? "#demo/claude-plugin/brief" : host === "codex" ? "#demo/codex/brief" : "#demo";
   $("hostHint").textContent = hint;
   $("installLabel").textContent = label;
   $("installCode").textContent = command;
@@ -1185,10 +1192,158 @@ function chooseHost(host) {
     trigger +
     " Run the fictional demo. Show the strongest intro, what you held back and what changes if we use a 14-day cutoff.";
 }
-function followLink() {
+// Practice is a replay. Only a user's local assistant executes the commands.
+const lab = D.practice;
+const pilot = lab.handoff;
+const pair = pilot.packet;
+const steps = [
+  {
+    key: "brief", label: "Brief", next: "Qualify leads",
+    prompt: "Start Harborline’s practice pilot in gtm-lab. We have a territory handoff checklist for B2B software teams hiring in a second region. Who should we target? How will we measure it?",
+    reply: `<p>I’d start with <strong>Sales Ops and Heads of Sales</strong> at companies that posted a role in the last 30 days. Ask for a warm introduction first.</p>
+      <p>Offer the checklist and ask if they want a copy. Track <strong>meetings held within 14 days</strong> of first contact. Review once eight contacts have the full window.</p>
+      <p>I saved the brief. The roster is empty. You’ll find 15 sample leads and a draft for Maple in <code>gtm-lab/inputs</code>.</p>`,
+    run: "practice --save gtm-lab",
+    note: "Creates a new practice folder. If it already exists, stop and choose a fresh project.",
+    file: "brief.json", caption: "gtm-lab/campaigns/pilot", data: lab.brief,
+    preview: fields([["Offer", "Territory handoff checklist"], ["Buyers", lab.brief.roles.join(" and ")],
+      ["Signal", "Regional sales opening within 30 days"], ["First ask", lab.brief.ask],
+      ["Goal", "Meeting held within 14 days"], ["Review after", lab.brief.review_after + " tracked contacts"]]),
+    tip: "Next, check who qualifies."
+  },
+  {
+    key: "audience", label: "Audience", next: "Write drafts",
+    prompt: "Import the 15 leads from gtm-lab/inputs/leads.csv into the practice pilot. Prefer warm intros and cap lookup estimates at $0.75. Who qualifies? Don’t buy any data.",
+    reply: `<p><strong>${lab.counts.draft} of 15 qualify for drafts.</strong> Start with Alder via Lena, then Birch, Cedar, Linden and Maple. I held the second route to Alder to avoid contacting the same team twice.</p>
+      <p>One lookup for Dune would cost up to <strong>${money(lab.cost.planned_max_cents)}</strong>. Adding Elm would bring it to $1.00, over your limit. I spent $0.</p>
+      <p>I held ${lab.counts.hold} contacts and excluded ${lab.counts.skip}, including Heath, who opted out. Even with Dune, this list falls short of the eight-contact checkpoint.</p>`,
+    run: "-w gtm-lab check pilot", note: "First copy the sample leads into the empty pilot audience. Check the routes, duplicates and suppression decisions.",
+    file: "audience.csv", caption: "15 fictional contacts · First 5 rows", data: lab.leads,
+    preview: `<div class="leads">${lab.lead_ids.slice(0,5).map(id => D.roster[id]).map(r =>
+      `<div>${logo(r.id)}<span><b>${safe(r.domain)}</b><small>${safe(r.role)}</small></span><span>${r.via ? "Via "+safe(r.via) : safe(r.route)} </span></div>`).join("")}</div>`,
+    tip: "One person per account."
+  },
+  {
+    key: "drafts", label: "Drafts", next: "Test a cutoff",
+    prompt: "Draft a warm intro request to Lena for Alder and short messages for Birch and Cedar. Check those plus my draft in gtm-lab/inputs/maple.json. Flag claims we can’t prove.",
+    reply: `<p><strong>${lab.before.length} drafts passed the initial checks</strong> for Alder, Birch and Cedar. Here’s the warm intro request.</p>
+      <blockquote>${safe(D.drafts.alder.message)}</blockquote>
+      <p>I flagged Maple’s draft for revision. It promises <strong>73% revenue growth</strong>, but the checklist only covers owners, open deals and next steps. Linden still needs copy.</p>`,
+    run: "-w gtm-lab check pilot", note: "Write three drafts and add the supplied Maple draft to drafts.json. Compare each draft with its account source and the product proof.",
+    file: "drafts.json", caption: "4 sample drafts · Select one to read", data: D.drafts,
+    preview: Object.entries(D.drafts).map(([id, d]) =>
+      `<details class="file-draft" ${id==="cedar"?"open":""}><summary>${logo(id)}${safe(company(id))}<small>${lab.before.includes(id) ? "For review" : "Revise"}</small>${icon("down")}</summary><p>${safe(d.message)}</p></details>`).join(""),
+    tip: "Leave out the unproven claim.", map: "30/75/maple", inspect: "Check Maple’s evidence"
+  },
+  {
+    key: "cutoff", label: "Cutoff", next: "Prepare handoff",
+    prompt: "Tighten the hiring window from 30 days to 14 for this practice pilot only. Recheck the list and show me exactly who moves. Keep the lookup cap unchanged.",
+    reply: `<p><strong>Only Birch moved.</strong> The job post is ${D.roster.birch.age} days old, nine days outside your new window. I put that draft on hold.</p>
+      <p>That leaves <strong>Alder via Lena</strong> and <strong>Cedar by email</strong> for review. The proposed lookup still costs at most ${money(lab.cost.planned_max_cents)}. Nothing spent.</p>
+      <p>I changed the pilot brief only. Future campaigns keep their own rules.</p>`,
+    run: "-w gtm-lab check pilot", note: "Compare checks before and after changing only signal_days in the pilot brief to 14. Keep the outcome window unchanged.",
+    file: "brief.json", caption: "Pilot only · 1 field changed", data: {...lab.brief, signal_days: pilot.signal_days},
+    preview: `<div class="change"><code>− "signal_days": 30</code><code>+ "signal_days": 14</code></div>` +
+      fields([["Birch", "For review → On hold"], ["Hiring signal", when(D.roster.birch.observed_on)], ["Review date", when(pilot.as_of)], ["Drafts for review", lab.before.length+" → "+pair.length]]),
+    tip: "Keep both remaining drafts for review.", map:"14/75/birch", inspect:"See all 15 decisions"
+  },
+  {
+    key: "handoff", label: "Handoff",
+    prompt: "Prepare a local handoff for just Alder and Cedar in the practice pilot. I’ll own replies. Recheck both drafts, stop if eligibility changes, and show me the file. Don’t send anything.",
+    reply: `<p><strong>${pair.length} drafts ready for your review.</strong> I saved both messages and rechecked their eligibility. ${lab.sent} sent, $0 spent.</p>
+      <p class="path-name"><code>gtm-lab/campaigns/pilot/handoff.json</code></p>
+      <p>Ask Lena about Alder first. For Cedar, confirm permission and the job post before using the email. You own replies. Stop if either contact opts out or the evidence changes.</p>
+      <p>This is a small pilot. Log actual contacts in <code>outcomes.csv</code> and check meetings after 14 days. Two contacts can’t reach the planned eight.</p>`,
+    run: "-w gtm-lab check pilot\n-w gtm-lab handoff pilot --expect <revision>\n-w gtm-lab recheck pilot",
+    note: "Read the current check and confirm the exact pair before using its revision. The local packet is frozen. The download is a sample excerpt for reading only.",
+    file: "handoff.json", caption: "Review copy · Excerpt from the local file", data: pilot,
+    preview: pair.map(row => `<div class="outgoing"><h3>${logo(row.id)}${safe(company(row.id))} <small>${row.via ? "Via "+safe(row.via) : "Email"}</small></h3><p>${safe(row.message)}</p></div>`).join(""),
+    tip: "Review both messages before sending.", map:"14/75/alder", inspect:"See all 15 decisions"
+  }
+];
+function fields(rows) {
+  return '<dl class="file-fields">' + rows.map(([k,v])=>`<div><dt>${safe(k)}</dt><dd>${safe(v)}</dd></div>`).join("") + "</dl>";
+}
+
+let currentStep = 0, agent = "claude";
+function demoURL(index=currentStep, host=agent) {
+  const name = host === "claude" && $("pluginPrefix").checked ? "claude-plugin" : host;
+  return "#demo/" + name + "/" + steps[index].key;
+}
+function rawMode(value) {
+  $("showRaw").setAttribute("aria-pressed", value);
+  $("showRaw").textContent = value ? "Preview" : "Raw";
+  $("rawFile").hidden = !value;
+  $("formatted").hidden = value;
+}
+$("showRaw").onclick = () => rawMode($("rawFile").hidden);
+$("downloadReview").onclick = $("saveFile").onclick = () => {
+  const a = document.createElement("a");
+  a.download = steps[currentStep].file === "handoff.json" ? "handoff-excerpt.json" : steps[currentStep].file;
+  a.href = URL.createObjectURL(new Blob([$("rawFile").textContent], {type:a.download.endsWith(".csv")?"text/csv":"application/json"}));
+  a.click();
+  const url = a.href;
+  setTimeout(()=>URL.revokeObjectURL(url), 10000);
+};
+$("pluginPrefix").onchange = () => {
+  renderTurn();
+  replaceLink(demoURL());
+};
+function renderTurn() {
+  const step = steps[currentStep];
+  const codex = agent === "codex";
+  const name = codex ? "Codex" : "Claude Code";
+  const plugin = !codex && $("pluginPrefix").checked;
+  const trigger = codex ? "$gtm" : plugin ? "/gluely-gtm:gtm" : "/gtm";
+  $("practiceInstall").textContent = installers.project[1];
+  $("setupLabel").textContent = "Run it yourself in " + name;
+  $("practiceHelp").textContent = "Choose "+name+" and Project. Open a new session in that folder and paste the prompts in order. Use Gluely 0.2.0 or later.";
+  $("pluginLabel").hidden = codex;
+  $("pickClaude").href = demoURL(currentStep, "claude");
+  $("pickCodex").href = demoURL(currentStep, "codex");
+  $("pickClaude").setAttribute("aria-current", !codex);
+  $("pickCodex").setAttribute("aria-current", codex);
+  if ($("turns").children.length === 0) $("turns").innerHTML = steps.map((s,i)=>`<a href="${demoURL(i)}" ${i===currentStep?'aria-current="step"':""}><span>${i+1}</span>${s.label}</a>`).join("");
+  Array.from($("turns").children).forEach((a,i) => {
+    a.href = demoURL(i);
+    if (i === currentStep) a.setAttribute("aria-current","step");
+    else a.removeAttribute("aria-current");
+  });
+  $("turnPrompt").innerHTML = "<b>" + trigger + "</b> " + safe(step.prompt);
+  $("replyLabel").textContent = name + " replies";
+  $("turnReply").innerHTML = step.reply;
+  $("ownPrompt").textContent = trigger+" Start a new campaign from product.md and approved-leads.csv. Target sales teams expanding into a second region. Show me the brief, missing evidence and permission checks before drafting. Estimate costs only. Wait for my review before making a local handoff. No sends or purchases.";
+  $("behind").open = false;
+  const runner = plugin ? "python3 <installed-gtm-skill>/scripts/gtm.py " :
+    "python3 " + (codex ? ".agents" : ".claude") + "/skills/gtm/scripts/gtm.py ";
+  $("commands").innerHTML = "<p>"+safe(step.note)+"</p><pre>"+safe(step.run.split("\n").map(line=>runner+line).join("\n"))+"</pre>";
+  $("filename").textContent = step.file;
+  $("fileCaption").textContent = step.caption;
+  $("rawFile").textContent = typeof step.data === "string" ? step.data : JSON.stringify(step.data,null,2)+"\n";
+  $("formatted").innerHTML = step.preview;
+  $("fileNote").textContent = step.tip;
+  rawMode(false);
+  $("inspectMap").hidden = !step.map;
+  if (step.map) $("inspectMap").href = "#wave/"+step.map;
+  $("inspectMap").innerHTML = (step.inspect || "") + icon("right");
+  $("downloadReview").hidden = !!step.next;
+  $("nextTurn").hidden = !step.next;
+  if (step.next) {
+    $("nextTurn").href = demoURL(currentStep+1);
+    $("nextTurn").innerHTML = step.next + icon("right");
+  }
+  $("prevTurn").href = currentStep ? demoURL(currentStep-1) : demoURL(0);
+  $("prevTurn").hidden = currentStep===0;
+  $("prevTurn").innerHTML = icon("left") + steps[Math.max(0,currentStep-1)].label;
+  document.querySelector('[data-view="demo"]').href = demoURL();
+  $("backDemo").href = demoURL();
+  $("announcer").textContent = name + ", step " + (currentStep+1) + " of 5, " + step.label;
+}
+
+function followLink(event) {
   clearTimeout(pendingLink);
   const [page, host, cap, person, focus] = location.hash.slice(1).split("/");
-  const screen = page === "install" ? "try" : ["wave", "results", "search"].includes(page) ? page : "wave";
+  const screen = page === "install" ? "try" : ["wave", "results", "search"].includes(page) ? page : "demo";
   closeDetails();
   $$(".view").forEach((s) => (s.hidden = s.id !== screen));
   $$("[data-view]").forEach((b) =>
@@ -1204,12 +1359,24 @@ function followLink() {
   } else if (screen === "wave") {
     refresh();
   }
+  if (screen === "demo") {
+    agent = host === "codex" ? "codex" : "claude";
+    if (agent === "claude") $("pluginPrefix").checked = host === "claude-plugin";
+    currentStep = Math.max(0, steps.findIndex(step => step.key === cap));
+    const wasAdvance = document.activeElement?.closest(".advance");
+    renderTurn();
+    if (wasAdvance) $("turns").querySelector("[aria-current]").focus({ preventScroll: true });
+  }
   if (screen === "try") chooseHost(Object.prototype.hasOwnProperty.call(installers, host) ? host : "project");
   document.title =
-    { wave: "Campaign demo", try: "Install", results: "Campaign results", search: "Search visibility" }[
+    { demo: "Ship an outbound campaign", wave: "Campaign demo", try: "Install", results: "Campaign results", search: "Search visibility" }[
       screen
     ] + " — Gluely GTM";
-  window.scrollTo(0, 0);
+  const [previousPage, , previousTurn = "brief"] = event?.oldURL ? new URL(event.oldURL).hash.split("/") : [];
+  const switchingStep = screen === "demo" && ["", "#demo"].includes(previousPage) && previousTurn !== (cap || "brief");
+  if (switchingStep && matchMedia("(max-width: 899px)").matches) {
+    $("turns").scrollIntoView({block:"start"});
+  } else window.scrollTo(0, 0);
 }
 $$("[data-host]").forEach(
   (b) =>

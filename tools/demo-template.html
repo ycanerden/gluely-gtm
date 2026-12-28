@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Try Gluely's GTM skills on 15 fictional contacts. Change the campaign brief and follow each decision back to its evidence.">
+  <meta name="description" content="See what to type in Claude Code or Codex to prepare an outbound campaign with Gluely, from a blank project to two checked drafts.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Gluely GTM · Try a campaign with 15 fictional contacts">
-  <meta property="og:description" content="Shorten the hiring window from 30 days to 14. See whose draft gets held back and check the evidence behind that decision.">
+  <meta property="og:title" content="Gluely GTM · Ship a campaign in Claude Code or Codex">
+  <meta property="og:description" content="Copy five prompts. Inspect the brief, shortlist and drafts, then download a sample handoff for review.">
   <meta property="og:url" content="https://ycanerden.github.io/gluely-gtm/">
   <meta property="og:image" content="https://raw.githubusercontent.com/ycanerden/gluely-gtm/main/docs/preview.png">
-  <meta property="og:image:alt" content="Birch moves to hold because its 23-day-old hiring signal falls outside the new 14-day window.">
+  <meta property="og:image:alt" content="A GTM engineer types a prompt and inspects Gluely’s reply and campaign file.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1b1b">
@@ -29,13 +29,14 @@ __STYLE__
 <a class="skip" href="#content">Skip to content</a>
 <header class="header">
   <div class="shell top">
-    <a class="brand" href="#wave" title="Open campaign">
+    <a class="brand" href="#demo" title="Open the campaign walkthrough">
       __MARK__<span>Gluely <span class="extension-name">GTM skills</span></span>
     </a>
     <nav aria-label="Sample workflows">
-      <a href="#wave" data-view="wave" aria-current="page"><span data-icon="people"></span>Campaign</a>
+      <a href="#demo" data-view="demo" aria-current="page"><span data-icon="terminal"></span>Demo</a>
+      <a href="#wave" data-view="wave"><span data-icon="people"></span>Contacts</a>
       <a href="#results" data-view="results"><span data-icon="chart"></span>Results</a>
-      <a href="#search" data-view="search"><span data-icon="search"></span>Search visibility</a>
+      <a href="#search" data-view="search"><span data-icon="search"></span><span>Search<span class="nav-extra"> visibility</span></span></a>
     </nav>
     <div class="site-actions">
       <a class="contribute" href="https://github.com/ycanerden/gluely-gtm/issues/new?template=play.yml" target="_blank" rel="noopener noreferrer"><span data-icon="edit"></span>Suggest a play</a>
@@ -47,7 +48,62 @@ __STYLE__
 <main id="content" class="shell" tabindex="-1">
   <noscript>Open this file with JavaScript enabled to try the sample or <a href="https://github.com/ycanerden/gluely-gtm">visit the GitHub project</a>.</noscript>
 
-  <section id="wave" class="view" aria-label="Campaign replay">
+  <section id="demo" class="view" aria-labelledby="demoTitle">
+    <div class="session-head">
+      <h1 id="demoTitle">Ship an outbound campaign</h1>
+      <div class="assistant-picker" role="group" aria-label="Coding assistant">
+        <a id="pickClaude" href="#demo/claude/brief">Claude Code</a>
+        <a id="pickCodex" href="#demo/codex/brief">Codex</a>
+      </div>
+    </div>
+    <p class="session-desc">Copy five prompts into one session. Replies are examples based on Gluely’s checks of fictional leads.</p>
+    <details class="setup">
+      <summary><span data-icon="right"></span><span id="setupLabel">Try it in your project</span></summary>
+      <div class="setup-content">
+        <p>In an empty project folder, run this once with Git, Node.js and Python 3.9+ installed.</p>
+        <div class="code-line"><pre id="practiceInstall"></pre><button class="flat icon-btn" data-copy="practiceInstall" aria-label="Copy project install command"><span data-icon="copy"></span></button></div>
+        <p id="practiceHelp"></p>
+        <label id="pluginLabel"><input type="checkbox" id="pluginPrefix"> I installed the Claude Code plugin instead</label>
+      </div>
+    </details>
+    <div id="turns" role="group" aria-label="Campaign steps"></div>
+    <div class="session-grid">
+      <article class="conversation" aria-label="Example conversation">
+        <div class="speaker"><h2 id="typeLabel" tabindex="-1">You type</h2>
+          <button class="flat" data-copy="turnPrompt"><span data-icon="copy"></span>Copy prompt</button>
+        </div>
+        <div class="entry"><code id="turnPrompt"></code></div>
+        <div class="speaker answer-head">
+          <h2><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#mark"></use></svg><span id="replyLabel"></span></h2>
+          <button class="flat" data-copy="turnLink" title="Copy a link to this step"><span data-icon="link"></span>Share step</button>
+        </div>
+        <div id="turnReply"></div>
+        <details id="behind"><summary><span data-icon="right"></span>What the skill runs</summary><div id="commands"></div></details>
+        <div class="advance">
+          <a class="flat" id="prevTurn"></a>
+          <a class="btn primary" id="nextTurn"></a>
+          <button class="btn primary" id="downloadReview" hidden><span data-icon="download"></span>Download review copy</button>
+        </div>
+      </article>
+      <aside class="sample-file" aria-label="Campaign file preview">
+        <div class="file-title"><span data-icon="source"></span><h2 id="filename"></h2>
+          <button class="flat" id="showRaw" aria-pressed="false">Raw</button>
+          <button class="flat icon-btn" id="saveFile" aria-label="Download sample file" title="Download sample file"><span data-icon="download"></span></button>
+        </div>
+        <p class="file-caption" id="fileCaption"></p>
+        <div id="formatted"></div><pre id="rawFile" tabindex="0" aria-label="Sample file contents" role="region" hidden></pre>
+        <div id="fileNote" class="next-step"></div>
+        <a class="inline-link" id="inspectMap"></a>
+      </aside>
+    </div>
+    <details class="own-campaign">
+      <summary><span data-icon="right"></span>Start with your own product and leads</summary>
+      <p>In a separate project, add your product notes and an approved export. Replace the filenames and target in this prompt.</p>
+      <div class="code-line"><pre id="ownPrompt"></pre><button class="flat icon-btn" data-copy="ownPrompt" aria-label="Copy real campaign starter"><span data-icon="copy"></span></button></div>
+    </details>
+  </section>
+
+  <section id="wave" hidden class="view" aria-label="Campaign replay">
     <div id="brief" class="intro">
       <h1 class="request">Find teams hiring in a new region. Try warm intros first.<br class="wide-break">
         Use
@@ -162,7 +218,7 @@ __STYLE__
   </section>
 
   <section id="try" class="view" aria-label="Installation" hidden>
-    <div class="intro"><h1>Install Gluely GTM</h1><a class="btn outline" href="#wave"><span data-icon="return"></span>Back to demo</a></div>
+    <div class="intro"><h1>Install Gluely GTM</h1><a class="btn outline" id="backDemo" href="#demo"><span data-icon="return"></span>Back to demo</a></div>
     <div class="workbench installation">
       <div class="methods" role="group" aria-label="Installation method">
         <button data-host="project">Project</button><button data-host="codex">Codex</button><button data-host="claude">Claude Code</button><button data-host="cursor">Cursor</button><button data-host="grok">Grok CLI</button>
@@ -172,7 +228,7 @@ __STYLE__
           <h2 id="installLabel">Install in a terminal</h2>
           <p id="hostHint"></p>
           <div class="code-line"><pre id="installCode"></pre><button class="flat icon-btn" data-copy="installCode" aria-label="Copy install command" title="Copy install command"><span data-icon="copy"></span></button></div>
-          <h2>Start a new session</h2><p>Try the same campaign in your assistant.</p>
+          <h2>Start a new session</h2><p>For a quick read-only sample, paste this request. To build a new pilot, <a class="demo-link" id="practiceLink" href="#demo">follow the five prompts</a>.</p>
           <div class="code-line prompt-line"><pre id="userCode"></pre><button class="flat icon-btn" data-copy="userCode" aria-label="Copy first request" title="Copy first request"><span data-icon="copy"></span></button></div>
           <p class="fineprint">The full toolkit uses Git and Python 3.9 or later. No API keys or extra Python packages required.</p>
         </div>

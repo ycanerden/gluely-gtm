@@ -2210,6 +2210,158 @@ pre {
   blockquote.rejected mark { color: #ffada3; background: #4b2623 }
   .parameter option, .filter-field option { background: var(--paper) }
 }
+/* Guided conversation and the file it changes. */
+#demo {
+  margin: clamp(26px,4vh,50px) var(--pad) 0;
+  --gutter: clamp(24px, 3vw, 46px);
+  font-size: .94rem;
+  line-height: 1.6;
+  letter-spacing: -.009em;
+}
+.session-head, .assistant-picker, #turns, #turns a, .speaker, .speaker h2,
+#demo summary, .file-title, .advance, .leads > div, .outgoing h3, #pluginLabel {
+  display:flex;
+  align-items:center;
+}
+.session-head, .speaker { justify-content:space-between; gap:12px }
+.session-head h1 { font-size:clamp(1.48rem,2.1vw,1.94rem); font-weight:620 }
+.assistant-picker {
+  border-radius:10px;
+  padding:3px;
+  background:var(--soft);
+  font-size:.84rem;
+  line-height:1.35;
+  font-weight:535;
+  white-space:nowrap;
+}
+.assistant-picker a { padding:7px 15px; border-radius:7px; color:var(--secondary) }
+.assistant-picker [aria-current="true"] { background:var(--paper); color:var(--text); box-shadow:0 1px 3px #0002 }
+.session-desc { margin-top:6px; color:var(--secondary); font-size:.91rem }
+#demo summary { list-style:none; gap:5px; cursor:pointer; font-weight:510; width:fit-content; min-height:32px }
+#demo summary::-webkit-details-marker { display:none }
+#demo summary .ico { width:14px; height:14px }
+#demo details[open] > summary .ico { transform:rotate(90deg) }
+#demo details { font-size:.844rem; color:var(--secondary) }
+#demo .setup { color:var(--blue); margin-top:3px }
+.setup-content, #commands { padding:9px 0 15px; max-width:74ch; color:var(--secondary) }
+.setup-content .code-line { margin:10px 0 }
+#pluginLabel { margin-top:7px; gap:6px; color:var(--text) }
+#turns { border-bottom:1px solid var(--rule); gap:clamp(21px,3vw,48px); margin-top:19px }
+#turns a {
+  padding:10px 0 13px;
+  border-bottom:2px solid transparent;
+  margin-bottom:-1px;
+  gap:9px;
+  font-size:.87rem;
+  color:var(--secondary);
+  font-weight:510;
+}
+#turns span {
+  display:grid;
+  place-content:center;
+  height:21px;
+  width:21px;
+  border-radius:50%;
+  font-size:.76rem;
+  background:var(--soft);
+  font-variant-numeric:tabular-nums;
+}
+#turns a[aria-current] { border-color:currentColor; color:var(--text); font-weight:600 }
+#turns [aria-current] span { background:var(--solid); color:var(--paper) }
+.session-grid { display:grid; grid-template-columns:minmax(0,1.76fr) minmax(310px,1fr) }
+.conversation { padding:24px var(--gutter) 26px 0; min-width:0 }
+.sample-file { border-left:1px solid var(--rule); padding:24px 0 24px var(--gutter); min-width:0 }
+.speaker, .file-title { min-height:34px }
+#demo h2, .outgoing h3 { font-size:.94rem; font-weight:610; line-height:1.45; letter-spacing:-.016em }
+#demo .flat { font-size:.8rem; color:var(--secondary); min-height:32px; border-radius:6px; padding:0 6px }
+.speaker .ico { height:14px; width:14px }
+.speaker button { margin-right:-5px }
+.entry { background:var(--soft); border-radius:10px; padding:16px 19px; margin:9px 0 23px; overflow-wrap:anywhere }
+.entry code { font-size:.9rem; line-height:1.68; letter-spacing:-.018em; display:block; white-space:pre-wrap }
+.entry b { color:var(--blue); font-weight:600 }
+.answer-head h2 { gap:8px }
+.answer-head h2 svg { width:20px; height:20px }
+#turnReply p, #turnReply blockquote { margin-top:12px }
+#turnReply p:first-child { margin-top:7px }
+#turnReply blockquote { font:inherit; border-left:2px solid var(--edge); padding-left:16px; color:var(--secondary) }
+#turnReply code { font-size:.85rem; overflow-wrap:anywhere }
+#behind { margin-top:12px }
+#commands pre, #rawFile {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  padding:14px;
+  border-radius:9px;
+  font-size:.78rem;
+  line-height:1.65;
+  color:var(--text);
+  background:var(--soft);
+  margin-top:12px;
+}
+#rawFile { max-height:430px; overflow:auto }
+.advance { justify-content:space-between; margin-top:20px; gap:12px }
+#nextTurn, #downloadReview { margin-left:auto; min-height:39px }
+.file-title { gap:8px }
+.file-title > .ico { color:var(--secondary) }
+.file-title h2 { margin-right:auto }
+.file-caption { color:var(--muted); font-size:.79rem; margin-top:4px; overflow-wrap:anywhere }
+#formatted { margin-top:20px; font-size:.89rem; line-height:1.5 }
+.file-fields > div { margin-top:15px }
+.file-fields dt, #formatted small { color:var(--muted); font-size:.79rem; font-weight:450 }
+.file-fields dd { margin-top:1px; font-weight:505 }
+#formatted .logo { height:20px; width:20px }
+.leads > div, #demo .file-draft summary, .outgoing h3 { gap:10px; width:100%; min-height:33px }
+.leads > div, #demo .file-draft, .outgoing { padding:11px 0; border-top:1px solid var(--rule); color:var(--text) }
+.leads small { display:block }
+.leads span:last-child, #formatted summary small, .outgoing small { margin-left:auto; font-size:.79rem; color:var(--secondary) }
+#demo .file-draft[open] .ico { transform:rotate(180deg) }
+#formatted p { margin:8px 0; font-size:.875rem; line-height:1.58 }
+.change code { display:block; font-size:.85rem; color:var(--skip); padding:4px 0 }
+.change code + code { color:var(--ready) }
+#demo .inline-link { justify-content:flex-start; margin-top:12px; font-size:.85rem; color:var(--blue) }
+.own-campaign { border-top:1px solid var(--rule); padding:17px 0 }
+.own-campaign p { margin:10px 0 }
+#demo .own-campaign summary { color:var(--text); font-size:.91rem }
+#demo .own-campaign pre { font-family:inherit; font-size:.91rem }
+.demo-link { color:var(--blue); text-decoration:underline }
+@media (hover:hover) {
+  #demo .flat:hover, .assistant-picker a:hover { background:var(--selected); color:var(--text) }
+  #turns a:hover, #demo summary:hover { color:var(--blue) }
+}
+@media (max-width: 1059px) {
+  #demo { margin-inline:24px }
+  .top { gap:22px }
+  .top nav { gap:18px }
+  .nav-extra { display:none }
+}
+@media (max-width: 899px) {
+  .session-grid { grid-template-columns: minmax(0,1fr) }
+  .sample-file { border-left:none; border-top:1px solid var(--rule); padding:18px 0 24px }
+  .conversation { padding:16px 0 20px }
+  .session-head h1 { font-size:1.38rem }
+  #turns { justify-content:space-between; gap:0 }
+  #turns a { gap:6px }
+}
+@media (max-width: 704px) {
+  #demo { margin:20px 16px 0 }
+  .top { gap:0 }
+  .session-head { align-items:flex-start; flex-direction:column; gap:12px }
+  .session-desc { margin-top:10px; font-size:.845rem }
+  #turns { margin-top:7px }
+  #turns a { font-size:.785rem; flex-direction:column; padding:8px 2px; gap:5px }
+  #demo .flat { min-height:36px }
+  .entry { padding:13px 15px; margin:6px 0 15px }
+  .entry code { font-size:.846rem }
+  #demo .code-line { padding:10px; gap:7px }
+}
+@media (max-width: 389px) {
+  .top nav { justify-content:space-between; gap:4px }
+  .top nav a { font-size:.79rem }
+  #demo { margin-inline:12px }
+  #demo h2 { font-size:.87rem }
+  #turns a { font-size:.72rem }
+  #demo .flat { font-size:.77rem }
+  #demo .btn { padding-inline:9px; font-size:.78rem }
+}
 @media print {
   .header,
   .site-actions,

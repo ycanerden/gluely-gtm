@@ -119,7 +119,9 @@ components:
 
 ## Overview
 
-Edit the hiring window and lookup budget directly in the campaign brief. Follow a contact across the board to see what changed and why.
+Open on a five-turn assistant session. Pair each copyable prompt with one example reply and its corresponding file. On smaller screens the file follows the reply. Keep the selected step when switching hosts. Use the blue handwriting for the next action. Label practice data and distinguish a local review packet from sent messages.
+
+In Contacts, edit the hiring window and lookup budget directly in the campaign brief. Follow a contact across the board to see what changed and why.
 
 Keep the roster stable as decisions change. The selected account, its path and its evidence should be easy to connect at a glance.
 
@@ -181,6 +183,7 @@ Keep the board flush with the page. Round selected rows and buttons. The phone d
 
 | Fragment | Data and behavior |
 | --- | --- |
+| `#demo/codex/drafts` | Choose `claude`, `claude-plugin` or `codex` followed by `brief`, `audience`, `drafts`, `cutoff` or `handoff`. Show the matching skill prefix. Build reviewed files and counts with `practice_run`. The public handoff excerpt omits private workspace identifiers. |
 | `#wave/14/75/birch` | Days and cents select one of nine entries in `D.cases`. Each row supplies the action and reason. Join by contact ID to `D.roster` and `D.drafts`. An optional final segment restores a filter or `group-<id>`. |
 | `#results` | Read the previous campaign from `D.previous`. Keep pending and unlogged contacts out of completed response rates. |
 | `#search` | Read saved pages, answers and citation evidence from `D.search`. Keep missing citation data distinct from a recorded “No”. |

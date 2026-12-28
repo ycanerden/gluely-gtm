@@ -24,6 +24,24 @@ test("rapid changes preserve the last campaign link and the next install tab", a
     return route.abort();
   });
   await page.goto(site);
+  assert.match(await page.locator("#turnPrompt").innerText(), /^\/gtm /);
+  await page.click("#pickCodex");
+  await page.waitForURL(site + "#demo/codex/brief");
+  for (const step of ["audience", "drafts", "cutoff", "handoff"]) {
+    await page.click("#nextTurn");
+    await page.waitForURL(site + "#demo/codex/" + step);
+    assert.match(await page.locator("#turnPrompt").innerText(), /^\$gtm /);
+  }
+  await page.reload();
+  await page.locator("#downloadReview").waitFor();
+  const [download] = await Promise.all([page.waitForEvent("download"), page.click("#downloadReview")]);
+  assert.equal(download.suggestedFilename(), "handoff-excerpt.json");
+  const packet = JSON.parse(readFileSync(await download.path(), "utf8"));
+  assert.deepEqual(packet.packet.map(row => row.id), ["alder", "cedar"]);
+  assert.match(packet.status, /HUMAN REVIEW ONLY/);
+  assert.equal(packet.signal_days, 14);
+  await page.click('[data-view="wave"]');
+  await page.locator("#wave").waitFor();
 
   await page.evaluate(() => {
     const replace = history.replaceState.bind(history);

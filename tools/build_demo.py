@@ -14,9 +14,39 @@ sys.path.insert(0, str(ROOT / "skills/gtm/scripts"))
 from campaign import plan
 from core import AUDIENCE, OUTCOMES, VERSION, day, load, rows, save
 from visibility import ANSWERS
-from demo import demo
+from demo import demo, practice
+from results import handoff, recheck
 
 AS_OF = date(2026, 12, 28)
+
+
+def practice_run(base, examples):
+    """Perform the same local edits and checks as the five practice prompts."""
+    practice(AS_OF, base)
+    path = base / "campaigns/pilot"
+    inputs = base / "inputs"
+    cfg = load(base / "company.json")
+    brief = load(path / "brief.json")
+    leads = (inputs / "leads.csv").read_text(encoding="utf-8")
+    (path / "audience.csv").write_text(leads, encoding="utf-8")
+    audience = plan(base, cfg, "pilot", AS_OF)
+    # Use three representative assistant-written drafts for a repeatable replay.
+    drafts_for_review = {key: examples[key] for key in ("alder", "birch", "cedar")}
+    drafts_for_review.update(load(inputs / "maple.json"))
+    save(path / "drafts.json", drafts_for_review, replace=True)
+    drafts = plan(base, cfg, "pilot", AS_OF)
+    save(path / "brief.json", dict(brief, signal_days=14), replace=True)
+    final = plan(base, cfg, "pilot", AS_OF)
+    receipt = handoff(base, cfg, "pilot", final, final["revision"])
+    checked = recheck(base, cfg, "pilot", AS_OF, plan(base, cfg, "pilot", AS_OF))
+    # Share a readable excerpt. Workspace identity and revision belong to the local run.
+    frozen = load(path / "handoff.json")
+    excerpt = {k: frozen[k] for k in ("campaign", "as_of", "status", "signal_days", "packet", "warnings")}
+    assert [row["id"] for row in checked["still_for_review"]] == ["alder", "cedar"]
+    assert checked["still_for_review"] == excerpt["packet"]
+    return dict(brief=brief, leads=leads, lead_ids=[r["id"] for r in rows(path / "audience.csv", AUDIENCE)],
+                counts=audience["counts"], cost=audience["enrichment"],
+                before=[r["id"] for r in drafts["packet"]], sent=receipt["sent"], handoff=excerpt)
 
 
 def data():
@@ -46,7 +76,7 @@ def data():
         prior["events"] = rows(prior_root / "outcomes.csv", OUTCOMES)
         search = {k: sample[k] for k in ("seo", "geo", "inspect")}
         search["samples"] = rows(base / "search/answers.csv", ANSWERS)
-        return {"cases": cases, "roster": notes, "proof": cfg["proof"]["checklist"],
+        return {"practice": practice_run(Path(tmp) / "gtm-lab", load(wave / "drafts.json")), "cases": cases, "roster": notes, "proof": cfg["proof"]["checklist"],
                 "drafts": load(wave / "drafts.json"), "previous": prior,
                 "search": search}
 

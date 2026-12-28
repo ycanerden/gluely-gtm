@@ -12,7 +12,7 @@ GTM engineers who prepare and improve campaigns with an AI coding assistant. A s
 
 ## Product purpose
 
-Give the next campaign the benefit of the operator’s last correction. A visitor should be able to follow a real decision, inspect the evidence, change a rule and understand exactly who that affects before installing anything.
+Give the next campaign the benefit of the operator’s last correction. First show what to type in Claude Code or Codex, what the assistant might reply and which file changes. A visitor should be able to follow a real decision, inspect the evidence, change a rule and understand exactly who that affects before installing anything.
 
 ## Operating context
 

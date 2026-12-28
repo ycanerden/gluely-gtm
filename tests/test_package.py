@@ -154,6 +154,53 @@ class Project(unittest.TestCase):
         g = self.gtm("geo", "gtm-demo/search/answers.csv", "--domain", "harborline.example", "--brand", "Harborline")
         self.assertEqual(g["groups"][0]["citations"]["of"], 3)
 
+    def test_from_empty_pilot_to_human_review(self):
+        started = self.gtm("practice", "--save", "gtm-lab")
+        self.assertEqual(started["audience_count"], 0)
+        root = self.project / "gtm-lab"
+        folder = root / "campaigns/pilot"
+        self.assertEqual(json.loads((folder / "drafts.json").read_text()), {})
+        self.assertEqual(len((folder / "audience.csv").read_text().splitlines()), 1)
+        self.assertFalse((folder / "handoff.json").exists())
+        self.assertFalse((self.project / ".gtm").exists())
+        self.assertEqual(sorted(p.name for p in (root / "inputs").iterdir()), ["leads.csv", "maple.json"])
+        self.assertEqual([p.name for p in (root / "campaigns").iterdir()], ["pilot"])
+        sample = build_demo.data()
+        lab = sample["practice"]
+        run = lambda *args: self.gtm("-w", root, *args)
+        (folder / "audience.csv").write_bytes((root / "inputs/leads.csv").read_bytes())
+        initial = run("check", "pilot")
+        self.assertEqual(initial["counts"], lab["counts"])
+        self.assertEqual(initial["counts"]["draft"], 5)
+        self.assertEqual(initial["enrichment"]["ids"], ["dune"])
+        self.assertEqual(initial["enrichment"]["spent_cents"], 0)
+        drafts = json.loads((root / "inputs/maple.json").read_text())
+        self.assertEqual(list(drafts), ["maple"])
+        drafts.update({key: sample["drafts"][key] for key in ("alder", "birch", "cedar")})
+        (folder / "drafts.json").write_text(json.dumps(drafts))
+        full = run("check", "pilot")
+        self.assertEqual([r["id"] for r in full["packet"]], ["alder", "birch", "cedar"])
+        self.assertEqual(full["counts"]["revise"], 1)
+        (folder / "brief.json").write_text(json.dumps(dict(lab["brief"], signal_days=14)))
+        final = run("check", "pilot")
+        self.assertEqual([r["id"] for r in final["packet"]], ["alder", "cedar"])
+        self.cmd("gtm.py", "-w", root, "handoff", "pilot", "--expect", full["revision"], ok=False)
+        receipt = run("handoff", "pilot", "--expect", final["revision"])
+        self.assertEqual(receipt["sent"], 0)
+        check = run("recheck", "pilot")
+        self.assertEqual(check["still_for_review"], lab["handoff"]["packet"])
+        frozen = json.loads((folder / "handoff.json").read_text())
+        self.assertEqual({key: frozen[key] for key in lab["handoff"]}, lab["handoff"])
+
+    def test_practice_never_replaces_a_workspace(self):
+        self.gtm("init", "--company", "Example")
+        original = (self.project / ".gtm/company.json").read_bytes()
+        self.cmd("gtm.py", "practice", "--save", ".gtm", ok=False)
+        self.cmd("gtm.py", "-w", ".gtm", "practice", "--save", "other", ok=False)
+        self.assertFalse((self.project / "other").exists())
+        self.assertEqual((self.project / ".gtm/company.json").read_bytes(), original)
+        self.assertFalse((self.project / ".gtm/inputs").exists())
+
     def test_manifests_and_links(self):
         read = lambda path: json.loads((ROOT / path).read_text())
         spec = read("plugin.json")

@@ -1,5 +1,9 @@
 # Take a campaign through two waves
 
+For a blank pilot, open the [Claude Code](https://ycanerden.github.io/gluely-gtm/#demo/claude/brief) or [Codex](https://ycanerden.github.io/gluely-gtm/#demo/codex/brief) walkthrough. In the same session paste each prompt in order. The first turn runs `python3 gtm.py practice --save gtm-lab` from a checkout or its installed equivalent. It creates a new fictional workspace with an empty pilot, a 15-row export and one draft to audit. [Read the exact steps](../skills/gtm/references/practice.md). The assistant writes the other three drafts. Compare the decisions with the examples and inspect your local handoff before doing anything else.
+
+## Explore a completed example
+
 Run these commands from the toolkit directory. Use Python 3.9 or later. This walkthrough touches only a **new fictional directory**. If `gtm-demo` already exists, choose another name and use it consistently.
 
 ## Find the decision

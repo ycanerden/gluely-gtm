@@ -2,7 +2,9 @@
 
 **Run your next campaign with what you learned from the last one.** Gluely’s 13 skills bring targeting, enrichment, outbound, SEO and AI search to your coding assistant. Start with `gtm` and a goal. You can use the skills without the Gluely Mac app.
 
-[Try the live demo](https://ycanerden.github.io/gluely-gtm/) · [Choose your assistant](https://ycanerden.github.io/gluely-gtm/#install) · [Suggest a play](https://github.com/ycanerden/gluely-gtm/issues/new?template=play.yml) · [Discussions](https://github.com/ycanerden/gluely-gtm/discussions)
+[Try Claude Code](https://ycanerden.github.io/gluely-gtm/#demo/claude/brief) · [Try Codex](https://ycanerden.github.io/gluely-gtm/#demo/codex/brief) · [Choose your assistant](https://ycanerden.github.io/gluely-gtm/#install) · [Suggest a play](https://github.com/ycanerden/gluely-gtm/issues/new?template=play.yml) · [Discussions](https://github.com/ycanerden/gluely-gtm/discussions)
+
+[![Codex prompt, reply and draft file for a fictional sales campaign](docs/preview.png)](https://ycanerden.github.io/gluely-gtm/#demo/codex/drafts)
 
 ## Install
 
@@ -14,13 +16,13 @@ npx skills add ycanerden/gluely-gtm --skill "*"
 
 Choose your assistant and **Project**. Review the 13 skills before confirming. Skip the optional `find-skills` offer. The campaign runner uses Python 3.9+ with no extra packages or API keys.
 
-**First request** · Start a fresh session and paste this into your assistant.
+**Build a campaign from scratch.** Open a fresh session in an empty project and [follow the five prompts](https://ycanerden.github.io/gluely-gtm/). With a project install, type this in Claude Code. For Codex, replace `/gtm` with `$gtm`.
 
 ```text
-Use the Gluely gtm skill. Run the fictional demo. Who could introduce us to Alder? What changes if we only accept hiring signals from the last 14 days?
+/gtm Start Harborline’s practice pilot in gtm-lab. We have a territory handoff checklist for B2B software teams hiring in a second region. Who should we target? How will we measure it?
 ```
 
-Use `$gtm` in Codex or `/gtm` in Claude Code after a project install. Choose just one installation method per host. If you already have skills named `gtm` or `gtm-*`, [check for conflicts](INSTALL.md) before installing.
+The assistant creates a new `gtm-lab` folder with an empty pilot and fictional inputs. In the same session, [qualify 15 leads](https://ycanerden.github.io/gluely-gtm/#demo/claude/audience), draft the outreach, tighten one rule and [prepare two messages for review](https://ycanerden.github.io/gluely-gtm/#demo/claude/handoff). The website shows example replies. Your assistant’s wording can vary. For a read-only tour, ask it to run the fictional demo. Choose just one installation method per host. If you already have skills named `gtm` or `gtm-*`, [check for conflicts](INSTALL.md) before installing.
 
 <details>
 <summary><strong>Prefer a native plugin?</strong> Codex, Claude Code, Cursor and Grok Build</summary>
@@ -68,11 +70,9 @@ Install Gluely GTM from https://github.com/ycanerden/gluely-gtm using INSTALL.md
 
 ## See what changes
 
-[Open the sample campaign](https://ycanerden.github.io/gluely-gtm/) and read the introduction to Alder. Choose **Try 14 days**. Birch’s 23-day-old job post falls outside the window, leaving two drafts for review. Select any contact to see the draft, source or reason to wait.
+[Open the contact map](https://ycanerden.github.io/gluely-gtm/#wave) and read the introduction to Alder. Choose **Try 14 days**. Birch’s 23-day-old job post falls outside the window, leaving two drafts for review. Select any contact to see the draft, source or reason to wait.
 
 The link button copies the current rules, contact and filter. [See the Birch decision](https://ycanerden.github.io/gluely-gtm/#wave/14/75/birch), [inspect a rejected claim](https://ycanerden.github.io/gluely-gtm/#wave/30/75/maple) or [compare the two lookup quotes](https://ycanerden.github.io/gluely-gtm/#wave/30/100/elm/enrich). The demo uses fictional records. It never sends an email or spends a credit.
-
-[![Fictional campaign showing why Birch moves to hold when a hiring signal must be 14 days old or newer](docs/preview.png)](https://ycanerden.github.io/gluely-gtm/#wave/14/75/birch)
 
 [Review the previous campaign](https://ycanerden.github.io/gluely-gtm/#results) or [compare search clicks, mentions and citations](https://ycanerden.github.io/gluely-gtm/#search). To try it locally, [download the offline demo](https://github.com/ycanerden/gluely-gtm/releases/latest/download/DEMO.html) or run `python3 gtm.py demo` from a checkout.
 

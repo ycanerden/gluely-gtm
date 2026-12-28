@@ -44,13 +44,14 @@ If Claude Code is available, also run `claude plugin validate . --strict --profi
 
 ## Change the demo
 
-Edit [the HTML template](tools/demo-template.html), [styles](tools/demo.css) or [interactions](tools/demo.js). The [builder](tools/build_demo.py) generates `DEMO.html` with nine campaign plans and two reports from the [fictional records](skills/gtm/scripts/demo.py). Rebuild before committing. Keep it usable offline without a server or third-party requests.
+Edit [the HTML template](tools/demo-template.html), [styles](tools/demo.css) or [interactions](tools/demo.js). The [builder](tools/build_demo.py) generates `DEMO.html` with a five-prompt pilot, nine campaign plans and two reports from the [fictional records](skills/gtm/scripts/demo.py). Rebuild before committing. Keep it usable offline without a server or third-party requests.
 
-- At phone and laptop widths, open the file and choose **Try 14 days**. Birch should move to hold and two drafts should remain. **Restore 30 days** should bring Birch back.
+- Switch between Claude Code and Codex during the walkthrough. Check the prompt prefix, review the file at each step and download the handoff excerpt. Only Alder and Cedar should appear in its packet.
+- At phone and laptop widths, open **Contacts** and choose **Try 14 days**. Birch should move to hold and two drafts should remain. **Restore 30 days** should bring Birch back.
 - Set the budget to $1.00. Inspect the second lookup. Copy the link, reopen it and confirm the same contact and budget.
 - Use the keyboard to move between contacts. Check a rejected draft, a missing source and an empty filter. Press Escape to close an open phone sheet.
 - Check **Results**, **Search visibility** and each installation method. Verify that copied commands match the [install guide](INSTALL.md).
-- To update the README preview, capture the `#wave/14/75/birch` view of the rebuilt file at 1280 × 920 CSS pixels. Include only fictional data.
+- To update the README preview, capture the `#demo/codex/drafts` view of the rebuilt file at 1280 × 920 CSS pixels. Include only fictional data.
 
 If you have Playwright and its WebKit browser installed, run `node --test tests/replay.browser.cjs` to check rapid selection changes, navigation and installer links. The test serves the local demo in memory.
 

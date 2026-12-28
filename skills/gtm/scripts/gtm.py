@@ -11,7 +11,7 @@ import sys
 sys.dont_write_bytecode = True
 from campaign import ACTIONS, memories, plan
 from core import VERSION, day, folder, init, load, new_campaign, play_library, workspace
-from demo import demo
+from demo import demo, practice
 from learning import keep, preview, recall, retire
 from network import shortlist
 from results import handoff, review, recheck
@@ -39,6 +39,8 @@ def cli():
 
     add("demo", "Walk through two fictional waves, one correction and search visibility.").add_argument(
         "--save", metavar="NEW_DIR", help="Keep the fictional workspace at a new path")
+    add("practice", "Start a fictional pilot with a brief, separate sample inputs and an empty roster.").add_argument(
+        "--save", required=True, metavar="NEW_DIR", help="Create a new, separate practice folder")
     add("init", "Create a new private workspace.").add_argument("--company", required=True)
     add("status", "Show the company and available campaigns.")
     add("shortlist", "Read a saved account ranking as research leads.", "file")
@@ -77,6 +79,10 @@ def execute(args):
     root = getattr(args, "workspace", ".gtm")
     if cmd == "demo":
         return demo(as_of, args.save)
+    if cmd == "practice":
+        if hasattr(args, "workspace"):
+            raise ValueError("Practice uses --save with a new directory. Omit --workspace.")
+        return practice(as_of, args.save)
     if cmd == "shortlist":
         return shortlist(Path(args.file))
     if cmd == "plays":
