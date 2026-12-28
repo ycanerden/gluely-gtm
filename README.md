@@ -68,11 +68,13 @@ Install Gluely GTM from https://github.com/ycanerden/gluely-gtm using INSTALL.md
 
 ## See what changes
 
-Three of 15 fictional candidates have drafts ready for review. Lena is a possible introduction to Alder. Shorten the hiring window from 30 days to 14 and Birch goes on hold. The signal is 23 days old. Two drafts remain. The proposed lookup costs at most $0.50. Nothing was spent or sent.
+[Open the sample campaign](https://ycanerden.github.io/gluely-gtm/) and read the introduction to Alder. Choose **Try 14 days**. Birch’s 23-day-old job post falls outside the window, leaving two drafts for review. Select any contact to see the draft, source or reason to wait.
 
-[![Fictional campaign showing why Birch moves to hold when a hiring signal must be 14 days old or newer](docs/preview.png)](https://ycanerden.github.io/gluely-gtm/)
+The link button copies the current rules, contact and filter. [See the Birch decision](https://ycanerden.github.io/gluely-gtm/#wave/14/75/birch), [inspect a rejected claim](https://ycanerden.github.io/gluely-gtm/#wave/30/75/maple) or [compare the two lookup quotes](https://ycanerden.github.io/gluely-gtm/#wave/30/100/elm/enrich). The demo uses fictional records. It never sends an email or spends a credit.
 
-[Change the cutoff and budget](https://ycanerden.github.io/gluely-gtm/), [download the offline demo](https://github.com/ycanerden/gluely-gtm/releases/latest/download/DEMO.html) or run `python3 gtm.py demo` from a checkout.
+[![Fictional campaign showing why Birch moves to hold when a hiring signal must be 14 days old or newer](docs/preview.png)](https://ycanerden.github.io/gluely-gtm/#wave/14/75/birch)
+
+[Review the previous campaign](https://ycanerden.github.io/gluely-gtm/#results) or [compare search clicks, mentions and citations](https://ycanerden.github.io/gluely-gtm/#search). To try it locally, [download the offline demo](https://github.com/ycanerden/gluely-gtm/releases/latest/download/DEMO.html) or run `python3 gtm.py demo` from a checkout.
 
 ## Run a campaign
 

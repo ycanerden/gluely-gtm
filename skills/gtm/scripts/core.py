@@ -15,7 +15,7 @@ AUDIENCE = "id domain segment role state opt_out route via route_ok email_status
 BLOCKS = "kind value source".split()
 OUTCOMES = "id contacted_on tracked_through reply_on positive_on held_on spent_cents".split()
 DECISIONS = ("review", "draft", "revise", "enrich", "hold", "skip")
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 
 def require(condition, detail):

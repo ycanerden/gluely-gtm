@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """Compile a network-free walkthrough from the actual synthetic campaign runner."""
+from base64 import b64encode
 from datetime import date
 import json
 from pathlib import Path
 import sys
 import tempfile
+from urllib.parse import quote
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "skills/gtm/scripts"))
 from campaign import plan
-from core import AUDIENCE, day, load, rows, save
+from core import AUDIENCE, OUTCOMES, VERSION, day, load, rows, save
+from visibility import ANSWERS
 from demo import demo
 
 AS_OF = date(2026, 12, 28)
@@ -38,16 +41,33 @@ def data():
                     rows={r["id"]: [r["action"], r["reasons"][0]] for r in decision["decisions"]})
         prior = sample["review"].copy()
         del prior["revision"]
+        prior_root = base / "campaigns/first-wave"
+        prior["contacts"] = rows(prior_root / "audience.csv", AUDIENCE)
+        prior["events"] = rows(prior_root / "outcomes.csv", OUTCOMES)
+        search = {k: sample[k] for k in ("seo", "geo", "inspect")}
+        search["samples"] = rows(base / "search/answers.csv", ANSWERS)
         return {"cases": cases, "roster": notes, "proof": cfg["proof"]["checklist"],
                 "drafts": load(wave / "drafts.json"), "previous": prior,
-                "search": {k: sample[k] for k in ("seo", "geo", "inspect")}}
+                "search": search}
 
 
 def build():
     raw = json.dumps(data(), ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     template = (ROOT / "tools/demo-template.html").read_text(encoding="utf-8")
-    assert template.count("__SAMPLE__") == 1
-    return template.replace("__SAMPLE__", raw.replace("<", r"\u003c"))
+    fonts = ROOT / "assets/fonts"
+    to_embed = {
+        "__VERSION__": VERSION,
+        "__FAVICON__": quote((ROOT / "assets/icon.svg").read_text(encoding="utf-8").strip(), safe=""),
+        "__FONT__": b64encode((fonts / "geist-latin.woff2").read_bytes()).decode("ascii"),
+        "__OFL__": (fonts / "OFL.txt").read_text(encoding="utf-8").replace("*/", "* /"),
+        "__STYLE__": (ROOT / "tools/demo.css").read_text(encoding="utf-8"),
+        "__SCRIPT__": (ROOT / "tools/demo.js").read_text(encoding="utf-8"),
+        "__SAMPLE__": raw.replace("<", r"\u003c"),
+    }
+    for key, value in to_embed.items():
+        assert template.count(key) == 1, key
+        template = template.replace(key, value)
+    return template
 
 
 if __name__ == "__main__":

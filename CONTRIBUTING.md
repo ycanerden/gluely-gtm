@@ -42,6 +42,18 @@ python3 gtm.py demo
 
 If Claude Code is available, also run `claude plugin validate . --strict --profile directory`. Use an agent in a fresh test project to try the request in [the field test](docs/field-test.md). Repeat with another host if the change affects routing.
 
+## Change the demo
+
+Edit [the HTML template](tools/demo-template.html), [styles](tools/demo.css) or [interactions](tools/demo.js). The [builder](tools/build_demo.py) generates `DEMO.html` with nine campaign plans and two reports from the [fictional records](skills/gtm/scripts/demo.py). Rebuild before committing. Keep it usable offline without a server or third-party requests.
+
+- At phone and laptop widths, open the file and choose **Try 14 days**. Birch should move to hold and two drafts should remain. **Restore 30 days** should bring Birch back.
+- Set the budget to $1.00. Inspect the second lookup. Copy the link, reopen it and confirm the same contact and budget.
+- Use the keyboard to move between contacts. Check a rejected draft, a missing source and an empty filter. Press Escape to close an open phone sheet.
+- Check **Results**, **Search visibility** and each installation method. Verify that copied commands match the [install guide](INSTALL.md).
+- To update the README preview, capture the `#wave/14/75/birch` view of the rebuilt file at 1280 × 920 CSS pixels. Include only fictional data.
+
+The [product brief](PRODUCT.md) and [design guide](DESIGN.md) describe the intended experience. The Gluely icon comes from [this vector](assets/icon.svg). The variable Latin font is [Geist](https://github.com/vercel/geist-font) from `@fontsource-variable/geist` 6.0.1, under the [SIL Open Font License](assets/fonts/OFL.txt). Its license travels with the offline page.
+
 ## What to include for review
 
 State one decision that changed, who benefits, the prior failure, the smallest input that reproduces it, actual before/after output, a case that must stay unchanged, commands run and what you did not verify. Explain how to revert the change. Review diffs for personal data. A vendor-specific recommendation needs an explicit dependency and a fallback.
