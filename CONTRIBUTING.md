@@ -54,7 +54,7 @@ Edit [the HTML template](tools/demo-template.html), [styles](tools/demo.css) or 
 
 If you have Playwright and its WebKit browser installed, run `node --test tests/replay.browser.cjs` to check rapid selection changes, navigation and installer links. The test serves the local demo in memory.
 
-The [product brief](PRODUCT.md) and [design guide](DESIGN.md) describe the intended experience. The Gluely icon comes from [this vector](assets/icon.svg). The variable Latin font is [Geist](https://github.com/vercel/geist-font) from `@fontsource-variable/geist` 6.0.1, under the [SIL Open Font License](assets/fonts/OFL.txt). Its license travels with the offline page.
+The [product brief](PRODUCT.md) and [design guide](DESIGN.md) describe the intended experience. The [Capillary mark](assets/icon.svg) supplies the header and favicon. The [plugin icon](assets/icon.png) comes from the Gluely Mac app. Use system type for the interface and [Kalam](https://github.com/google/fonts/tree/main/ofl/kalam) for handwritten next steps. The build embeds the [SIL Open Font License](assets/fonts/OFL.txt) with Kalam in the offline page.
 
 ## What to include for review
 

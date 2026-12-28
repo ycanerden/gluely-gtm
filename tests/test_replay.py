@@ -1,10 +1,12 @@
 """Guard the examples, links and offline assets in the campaign walkthrough."""
+from base64 import b64encode
 from collections import Counter
 import json
 from pathlib import Path
 import re
 import sys
 import unittest
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -28,7 +30,20 @@ class Replay(unittest.TestCase):
         self.assertNotRegex(self.page, r"<(?:script|img|iframe)\b[^>]*\bsrc=")
         self.assertNotRegex(self.page, r"(?:url\(|@import\s+)[\"']?https?:")
         self.assertIn("connect-src 'none'", self.page)
-        self.assertNotRegex(self.page, r"__(?:SAMPLE|VERSION|STYLE|FONT|SCRIPT|OFL|FAVICON)__")
+        self.assertNotRegex(self.page, r"__(?:SAMPLE|VERSION|STYLE|FONT|SCRIPT|OFL|MARK|FAVICON)__")
+
+    def test_mac_identity_is_available_offline(self):
+        assets = ROOT / "assets"
+        mark = (assets / "icon.svg").read_text(encoding="utf-8")
+        path = re.search(r' d="([^"]+)"', mark)[1]
+        favicon = re.search(r'href="data:image/svg\+xml,([^"]+)"', self.page)[1]
+        self.assertIn(path, unquote(favicon))
+        self.assertIn(path, re.search(r'<svg [^>]*id="mark".*?</svg>', self.page, re.S)[0])
+        font = (assets / "fonts/Kalam.woff2").read_bytes()
+        self.assertIn("font-family: Kalam", self.page)
+        self.assertIn(b64encode(font).decode("ascii"), self.page)
+        self.assertIn("Indian Type Foundry", self.page)
+        self.assertIn("prefers-color-scheme: dark", self.page)
 
     def test_share_preview_uses_the_checked_in_screenshot(self):
         image = re.search(r'<meta property="og:image" content="([^"]+)">', self.page)

@@ -16,6 +16,8 @@ const when = (date) =>
   }).format(new Date(date + "T00:00:00Z"));
 const dayDiff = (earlier, later) => Math.round((Date.parse(later) - Date.parse(earlier)) / 86400000);
 const icons = {
+  people: '<circle cx="9" cy="8" r="3.6"/><path d="M2 20v-1.6C2 15.6 5.2 14 9 14s7 1.6 7 4.4V20zM16 5a3.3 3.3 0 0 1 0 6.4M18 14.5c2.6.7 4 2.2 4 4.3V20h-3"/>',
+  chart: '<path d="M4 20V11h3v9zM10.5 20V4h3v16zM17 20V8h3v12z"/>',
   link: '<path d="M10 13.5a4.9 4.9 0 0 0 7.3.4l3-3a5 5 0 0 0-7.1-7.1l-1.6 1.6M14 10.5a4.9 4.9 0 0 0-7.3-.4l-3 3a5 5 0 1 0 7.1 7.1l1.6-1.6"/>',
   copy: '<rect x="8" y="8" width="13" height="13" rx="2.4"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/>',
   download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/>',
@@ -199,7 +201,7 @@ function prepareMap() {
       '<span class="row-name">' +
       display(id) +
       '</span><span class="age">' +
-      (D.roster[id].source ? D.roster[id].age + "d" : "–") +
+      (D.roster[id].source ? D.roster[id].age + "d" : "") +
       '</span><span class="sr"></span>';
     row.onclick = () => {
       if (!visibleContacts().includes(id)) filter = "all";
@@ -280,7 +282,7 @@ function trace(id) {
     const group = groupOf(stateOf(key));
     const dim = key !== id && ((emphasis && group.id !== emphasis) || !focusRows.includes(key));
     const isCurrent = key === id && !dim;
-    const color = isCurrent ? "#2752dc" : dim ? "#c0c6d1" : group.line;
+    const color = isCurrent ? "var(--pen)" : dim ? "var(--muted)" : group.line;
     line.link.setAttribute("fill", color);
     line.shadow.setAttribute("stroke", color);
     line.shadow.setAttribute("opacity", isCurrent ? 0.86 : 0);
@@ -586,7 +588,7 @@ const reasons = {
   ],
   stale_signal: [
     "The hiring signal is too old",
-    "Check for a newer posting before using this role as a reason to write.",
+    "Find a newer job post first.",
   ],
   blocked_id: [
     "This person opted out",
@@ -652,8 +654,8 @@ function reasonBody(id) {
   if (action === "review") {
     const note =
       id === "alder"
-        ? "Confirm Lena is comfortable making the introduction before contacting anyone."
-        : "Confirm the source and wording before reaching out.";
+        ? "Ask Lena before contacting Alder."
+        : "Check the job post before sending.";
     return (
       '<section class="detail-block"><div class="detail-head"><h3>' +
       channel[d.route] +
@@ -665,8 +667,7 @@ function reasonBody(id) {
       safe(d.message) +
       "</blockquote></section>" +
       evidence +
-      '<p class="detail-note">' +
-      icon("info") +
+      '<p class="next-step">' +
       note +
       "</p>"
     );
@@ -689,7 +690,7 @@ function reasonBody(id) {
       (r.age - days === 1 ? " day" : " days") +
       " past the " +
       days +
-      '-day cutoff.</p><p class="support">' +
+      '-day cutoff.</p><p class="next-step">' +
       body +
       "</p>";
   } else if (reason === "over_enrichment_budget" || reason === "missing_verified_email") {

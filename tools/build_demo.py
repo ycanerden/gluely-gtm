@@ -55,10 +55,16 @@ def build():
     raw = json.dumps(data(), ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     template = (ROOT / "tools/demo-template.html").read_text(encoding="utf-8")
     fonts = ROOT / "assets/fonts"
+    mark = (ROOT / "assets/icon.svg").read_text(encoding="utf-8").strip()
+    # Use the same silhouette as the native app, with tint from its surroundings.
+    header = mark.replace('role="img" aria-label="Gluely — Capillary"', 'id="mark" aria-hidden="true"')
+    header = header.replace('fill="#1b1728"', 'fill="currentColor"')
+    favicon = mark.replace("<path", "<style>@media(prefers-color-scheme:dark){path{fill:white}}</style><path")
     to_embed = {
         "__VERSION__": VERSION,
-        "__FAVICON__": quote((ROOT / "assets/icon.svg").read_text(encoding="utf-8").strip(), safe=""),
-        "__FONT__": b64encode((fonts / "geist-latin.woff2").read_bytes()).decode("ascii"),
+        "__FAVICON__": quote(favicon, safe=""),
+        "__MARK__": header,
+        "__FONT__": b64encode((fonts / "Kalam.woff2").read_bytes()).decode("ascii"),
         "__OFL__": (fonts / "OFL.txt").read_text(encoding="utf-8").replace("*/", "* /"),
         "__STYLE__": (ROOT / "tools/demo.css").read_text(encoding="utf-8"),
         "__SCRIPT__": (ROOT / "tools/demo.js").read_text(encoding="utf-8"),

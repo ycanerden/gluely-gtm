@@ -24,7 +24,7 @@ The plugin runs in the operator’s own project. The browser demo replays a fict
 - The demo cannot send, spend credits, update accounts or read real project data. No visitor needs to log in. All sample judgments are for review.
 - A change in the demo is a preview. Previously recorded actions and results stay intact.
 - Keep the installer and its command examples available to visitors on phones and computers.
-- The brand name is Gluely GTM. The visual identity can evolve.
+- Gluely GTM is the standalone skill extension for Gluely. Use the Mac app’s Capillary mark, system typography and blue handwritten next steps. Keep the skills usable without the Mac app.
 
 ## Evidence on hand
 

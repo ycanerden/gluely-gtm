@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "gluely-gtm",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Plan and review GTM campaigns. Qualify accounts, budget enrichment, prepare outreach, check search visibility and replay corrections locally.",
       "source": "./"
     }

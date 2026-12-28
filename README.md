@@ -1,6 +1,6 @@
-# Gluely GTM
+# <img src="assets/icon.png" width="38" height="38" align="absmiddle" alt=""> Gluely GTM
 
-**Run your next campaign with what you learned from the last one.** Give your agent 13 skills for targeting, enrichment, outbound, SEO and AI search. Start with `gtm` and a goal.
+**Run your next campaign with what you learned from the last one.** Gluely’s 13 skills bring targeting, enrichment, outbound, SEO and AI search to your coding assistant. Start with `gtm` and a goal. You can use the skills without the Gluely Mac app.
 
 [Try the live demo](https://ycanerden.github.io/gluely-gtm/) · [Choose your assistant](https://ycanerden.github.io/gluely-gtm/#install) · [Suggest a play](https://github.com/ycanerden/gluely-gtm/issues/new?template=play.yml) · [Discussions](https://github.com/ycanerden/gluely-gtm/discussions)
 

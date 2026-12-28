@@ -3,55 +3,60 @@ name: Gluely GTM
 description: A campaign replay that connects each contact to a decision and its evidence.
 colors:
   paper: "#fff"
-  base: "#fafbfc"
-  text: "#191b22"
-  secondary: "#525968"
-  muted: "#626978"
-  rule: "#e4e6eb"
-  edge: "#dce0e6"
-  soft: "#f2f4f7"
-  selected: "#eef2ff"
-  blue: "#204ed6"
-  trace: "#2752dc"
+  base: "#ffffff"
+  text: "#1f1f1e"
+  secondary: "#565652"
+  muted: "#656561"
+  rule: "#ebebe8"
+  edge: "#dfdfda"
+  soft: "#f4f4f2"
+  selected: "#ededea"
+  blue: "#2f5fc4"
+  rail: "#f7f7f4"
   ready: "#147253"
   amber: "#91520e"
   lookup: "#7144b3"
-  hold: "#4f5c70"
+  hold: "#565652"
   skip: "#99453c"
-  charcoal: "#1c1e24"
+  charcoal: "#232322"
 typography:
+  next-step:
+    fontFamily: "Kalam, cursive"
+    fontSize: "1.19rem"
+    fontWeight: 400
+    lineHeight: 1.43
   request:
-    fontFamily: "Geist, Helvetica Neue, sans-serif"
-    fontSize: "1.68rem"
+    fontFamily: "-apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, sans-serif"
+    fontSize: "clamp(1.13rem, 1.6vw, 1.47rem)"
     fontWeight: 470
-    lineHeight: 1.5
-    letterSpacing: "-0.031em"
+    lineHeight: 1.48
+    letterSpacing: "-0.023em"
   headline:
-    fontFamily: "Geist, Helvetica Neue, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, sans-serif"
     fontSize: "1.95rem"
     fontWeight: 525
     lineHeight: 1.32
     letterSpacing: "-0.037em"
   title:
-    fontFamily: "Geist, Helvetica Neue, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, sans-serif"
     fontSize: "1.17rem"
     fontWeight: 585
     lineHeight: 1.32
     letterSpacing: "-0.028em"
   body:
-    fontFamily: "Geist, Helvetica Neue, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, sans-serif"
     fontSize: "0.945rem"
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "-0.009em"
   row:
-    fontFamily: "Geist, Helvetica Neue, sans-serif"
-    fontSize: "0.835rem"
-    fontWeight: 475
+    fontFamily: "-apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "-0.006em"
   label:
-    fontFamily: "Geist, Helvetica Neue, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, system-ui, Helvetica Neue, sans-serif"
     fontSize: "0.79rem"
     fontWeight: 495
     letterSpacing: "-0.008em"
@@ -60,13 +65,13 @@ typography:
     fontSize: "0.84rem"
     lineHeight: 1.75
 rounded:
-  row: "6px"
+  row: "9px"
   decision: "7px"
   button: "8px"
-  workbench: "14px"
+  workbench: "0px"
 spacing:
   pad: "28px"
-  row: "30px"
+  row: "36px"
   names: "181px"
   buckets: "148px"
 components:
@@ -77,12 +82,12 @@ components:
     padding: "7px 15px"
   copy:
     backgroundColor: "{colors.paper}"
-    textColor: "#383c45"
+    textColor: "{colors.secondary}"
     rounded: "{rounded.button}"
     padding: "7px 13px"
   replay:
     backgroundColor: "{colors.selected}"
-    textColor: "#2345b7"
+    textColor: "{colors.text}"
     rounded: "{rounded.button}"
     padding: "6px 11px"
   pager:
@@ -99,7 +104,7 @@ components:
     padding: "0 12px 0 7px"
   contact-selected:
     backgroundColor: "{colors.selected}"
-    textColor: "#1b3fb6"
+    textColor: "{colors.text}"
   decision:
     textColor: "{colors.text}"
     rounded: "{rounded.decision}"
@@ -120,7 +125,8 @@ Keep the roster stable as decisions change. The selected account, its path and i
 
 **Key characteristics**
 
-- One editable brief above a single white board.
+- The Gluely Capillary mark beside the product name. Use the full app icon in the plugin listing.
+- One editable brief above a flat campaign board.
 - A fixed roster with one path per contact.
 - The draft or explanation beside its source.
 
@@ -128,7 +134,7 @@ Keep the roster stable as decisions change. The selected account, its path and i
 
 The active path turns blue. The decision icon and the status in the inspector keep their original color.
 
-Use graphite for names and draft text, slate for supporting detail and a pale blue fill for selection. Decision labels use darker inks than the paths. The paths in `tools/demo.js` use the following colors before opacity.
+Use graphite for names and draft text, warm gray for supporting detail and a slightly darker surface for selection. Follow the system appearance. In dark mode the board uses `#1b1b1b`, the sidebar uses `#222220` and active paths and handwritten notes use `#93b5f7`. Decision labels use darker inks than the paths. The paths in `tools/demo.js` use the following colors before opacity.
 
 | Decision | Actions in the campaign | Label token | Path |
 | --- | --- | --- | --- |
@@ -140,15 +146,16 @@ Use graphite for names and draft text, slate for supporting detail and a pale bl
 
 ## Typography
 
-Embed Geist with the demo so the request, names and drafts keep their proportions offline. The request uses a lighter weight than report headlines. Use tabular figures for ages, counts and costs. Set terminal commands in monospace and keep the first campaign prompt in Geist.
+Use the device’s system font for names, drafts and prompts. Set ages, counts and costs in tabular figures and terminal commands in monospace. Reserve the embedded Kalam font for one next step in blue, such as “Find a newer job post first.” Keep evidence and explanations in system type.
 
 ## Layout
 
-The desktop shell caps at 1192px. A 72px header precedes the brief. The board splits into a map and inspector at 1.58fr to 1fr with a 355px minimum for the inspector. Fixed name and decision columns leave the center free for the SVG paths.
+At 1060px and wider, place the campaign beside a 184–226px sidebar. Cap the main area at 1310px. The inspector takes 30% of the viewport, with a 350px minimum and a 432px maximum. Fixed name and decision columns leave the center free for the SVG paths.
 
 | Width | Adaptation |
 | --- | --- |
-| 1180px and below | Shorten “Signal age” to “Age” and tighten columns. At 900–1020px, reduce panel padding to 18px. |
+| 1060–1249px | Shorten “Signal age” to “Age” and tighten the decision column. |
+| 1059px and below | Move the sidebar into the header. Keep the inspector beside the roster down to 900px. |
 | 899px and below | Put a selected-contact summary above the roster. Open the same inspector in a bottom dialog up to 560px wide and 85dvh tall. Stack report evidence below the tables with a return link. |
 | 704px and below | Move navigation onto a second line. Retain decision labels and counts when hiding icons. |
 | 560px and below | Wrap the draft count onto its own line. Use 34px rows and 14px panel padding. |
@@ -160,11 +167,11 @@ Thin rules separate the header, map and evidence on one flat surface. The phone 
 
 ## Shapes
 
-Use the largest board radius on the outside and smaller corners on individual controls. At 560px and below the board radius becomes 12px. The bottom dialog rounds its two top corners to 20px. Repeat the account’s SVG mark in the roster and inspector.
+Keep the board flush with the page. Round selected rows and buttons. The phone dialog rounds its two top corners to 20px. Repeat the account’s SVG mark in the roster and inspector.
 
 ## Components
 
-**Brief and actions.** Place native selects over blue values with a dashed underline. Hover makes the underline solid. Keep installation dark, copying outlined and the 14-day preview pale blue. A 2px keyboard focus ring sits 3px outside most controls and 4px outside the select wrappers.
+**Brief and actions.** Place native selects over blue values with a dashed underline. Hover makes the underline solid. Give installation the highest contrast and use a soft gray fill for the 14-day preview. A 2px keyboard focus ring sits 3px outside most controls and 4px outside the select wrappers.
 
 **Decision map.** Hover or focus traces a path. Activating a row or path opens its evidence. Arrow keys, Home and End move focus through matching rows. Filters dim the other paths. Group counts still cover all 15 contacts. Empty filters offer “All contacts”.
 
